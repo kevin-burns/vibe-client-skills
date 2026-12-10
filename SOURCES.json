@@ -108,10 +108,10 @@
     "tree": "84ff32bcccac4b09c314015372f8c3cbbabb3eb0"
   },
   "spec-ready": {
-    "commit": "e277f12",
+    "commit": "e29cb83",
     "dirty": false,
     "source": "spec-ready",
-    "tree": "e4fbfab51625f616321dbdce4034f7c6ee121586"
+    "tree": "1d3ecb366a4f1dc2e1b936c8d470309a93618784"
   },
   "spec-to-tickets": {
     "commit": "e277f12",
