@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vibe-skills",
+  "version": "0.1.0",
+  "description": "Skills ported from the MIT-licensed claude-skills repo for Mistral Vibe: writing, CV work, cloud/IaC, docs, images and reports, each with its boundaries written down.",
+  "author": {
+    "name": "Kevin Burns",
+    "url": "https://github.com/kevin-burns"
+  },
+  "license": "MIT"
+}

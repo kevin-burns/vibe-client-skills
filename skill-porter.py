@@ -7,7 +7,9 @@ paraphrases prose. Everything that needs judgement is flagged in the report,
 and --strict fails if any flagged item remains.
 
 Pipeline per skill:
-  1. frontmatter map (keep name/description, license -> NOTICE.md, warn allowed-tools)
+  1. frontmatter map (keep name/description/license/allowed-tools; Vibe follows the
+     Agent Skills spec, reads allowed-tools and does not enforce it; license also
+     recorded in NOTICE.md)
   2. asset copy (SKILL.md + scripts/references/assets; skip evals/, fixtures/,
      tests/, .pytest_cache/, __pycache__/, *workspace* by default)
   3. path rewrite table (~/.claude/skills, ~/.agents, ~/.codex -> vibe-skills/<name>)
@@ -16,11 +18,21 @@ Pipeline per skill:
   5. uv contract detection (uv run "$UV" run -> python3, seeded; uvx/uv blocks flagged)
   6. report (per skill: /translated mechanically, warned, blocked, script contracts)
 
+Output is an Agent Plugins 1.0 plugin: <dest>/plugin.json plus
+<dest>/skills/<name>/SKILL.md (the frontmatter name matches the directory).
+Each staged skill's source commit and tree hash go to <dest>/SOURCES.json;
+`--check` compares them with the source repo and lists stale skills.
+
+A skill already staged is NOT overwritten without --force: staged skills carry
+hand fixes (PORTING-NOTES.md) that a re-port would erase.
+
 Standard library only. Python 3.9+.
 """
 from __future__ import annotations
 
 import argparse
+import json
+import subprocess
 import re
 import sys
 from dataclasses import dataclass, field
@@ -93,7 +105,7 @@ URL_RE = re.compile(r"""https?://\S+""")
 FRONT_MATTER_RE = re.compile(r"""\A---\s*\n(.*?\n)---\s*(?:\n|\Z)""", re.S)
 FM_KEY_RE = re.compile(r"""^([A-Za-z][\w-]*):\s*(.*)$""")
 
-KEEP_FRONTMATTER = {"name", "description"}
+KEEP_FRONTMATTER = {"name", "description", "license", "allowed-tools"}
 
 
 # --- exceptions --------------------------------------------------------------
@@ -185,8 +197,6 @@ def rebuild_frontmatter(blocks, new_name: str) -> str:
         elif key == "description":
             out.append(f"description: {head}")
             out.extend(conts)
-        elif key in ("license", "allowed-tools"):
-            continue  # dropped by design: NOTICE.md / warning in the report
         else:
             out.append(f"{key}: {head}")
             out.extend(conts)
@@ -366,15 +376,15 @@ def process_skill(repo: Path, dest: Path, src_name: str, siblings: set,
         if key == "license":
             sr.license = head
             sr.ok.append(Item("SKILL.md", ln,
-                              f"frontmatter: license ({head}) moved to NOTICE.md"))
+                              f"frontmatter: license ({head}) kept, also in NOTICE.md"))
         elif key == "name":
             base = head.strip()
             sr.name = base
         elif key == "allowed-tools":
             sr.warn.append(Item(
                 "SKILL.md", ln,
-                f"frontmatter: allowed-tools ({head}) dropped; Vibe chooses its own "
-                "tools — check the skill still makes sense without the gating"))
+                f"frontmatter: allowed-tools ({head}) kept; Vibe reads it but does not "
+                "enforce it, and Claude tool names mean nothing to Vibe — map or drop"))
         elif key not in KEEP_FRONTMATTER:
             sr.warn.append(Item("SKILL.md", ln,
                                 f"frontmatter: unknown key `{key}` kept; check Vibe import"))
@@ -390,7 +400,7 @@ def process_skill(repo: Path, dest: Path, src_name: str, siblings: set,
     sr.skipped = [str(p.relative_to(skill_dir)) for p in skip]
 
     # -- transform and stage ---------------------------------------------------
-    out_dir = dest / sr.name
+    out_dir = dest / "skills" / sr.name
     for p in keep:
         rel = str(p.relative_to(skill_dir))
         content = p.read_text(encoding="utf-8", errors="surrogateescape")
@@ -451,6 +461,85 @@ def write_notice(dest: Path, results: list[SkillResult], dry_run: bool) -> None:
     notice.write_text("\n".join(lines), encoding="utf-8")
 
 
+# --- provenance and manifest --------------------------------------------------
+
+SOURCES = "SOURCES.json"
+MANIFEST = {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "vibe-skills",
+    "version": "0.1.0",
+    "description": "Skills ported from the MIT-licensed claude-skills repo for "
+                   "Mistral Vibe: writing, CV work, cloud/IaC, docs, images and "
+                   "reports, each with its boundaries written down.",
+    "author": {"name": "Kevin Burns", "url": "https://github.com/kevin-burns"},
+    "license": "MIT",
+}
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def source_state(repo: Path, src: str) -> dict:
+    return {"commit": git(repo, "rev-parse", "--short", "HEAD"),
+            "tree": git(repo, "rev-parse", f"HEAD:{src}"),
+            "dirty": bool(git(repo, "status", "--porcelain", "--", src))}
+
+
+def load_sources(dest: Path) -> dict:
+    f = dest / SOURCES
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def write_sources(repo: Path, dest: Path, results: list[SkillResult]) -> None:
+    data = load_sources(dest)
+    for r in results:
+        st = source_state(repo, r.src)
+        if st["dirty"]:
+            print(f"warning: {r.src} has uncommitted changes in {repo}; the recorded "
+                  "tree hash does not describe what was staged", file=sys.stderr)
+        data[r.name] = {"source": r.src, **st}
+    (dest / SOURCES).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n",
+                                encoding="utf-8")
+
+
+def write_manifest(dest: Path) -> None:
+    f = dest / "plugin.json"
+    if not f.exists():  # never overwrite a hand-edited manifest
+        f.write_text(json.dumps(MANIFEST, indent=2) + "\n", encoding="utf-8")
+
+
+def check_sources(repo: Path, dest: Path) -> int:
+    data = load_sources(dest)
+    if not data:
+        print(f"error: no {SOURCES} in {dest}", file=sys.stderr)
+        return 2
+    bad = 0
+    for name, rec in sorted(data.items()):
+        try:
+            now = source_state(repo, rec["source"])
+        except subprocess.CalledProcessError:
+            print(f"GONE   {name}: {rec['source']} no longer exists in {repo}")
+            bad += 1
+            continue
+        if now["tree"] != rec["tree"]:
+            changed = git(repo, "log", "--oneline", f"{rec['commit']}..HEAD",
+                          "--", rec["source"]).splitlines()
+            print(f"STALE  {name}: {len(changed)} commit(s) since {rec['commit']}")
+            bad += 1
+        elif now["dirty"]:
+            print(f"DIRTY  {name}: uncommitted changes in {rec['source']}")
+            bad += 1
+        else:
+            print(f"OK     {name}")
+    staged = {rec["source"] for rec in data.values()}
+    unported = sorted(d.name for d in repo.iterdir()
+                      if (d / "SKILL.md").is_file() and d.name not in staged)
+    print(f"not ported ({len(unported)}): {', '.join(unported) or '-'}")
+    return 1 if bad else 0
+
+
 # --- report ------------------------------------------------------------------
 
 def build_report(results: list[SkillResult], argv: list[str], dry_run: bool,
@@ -506,6 +595,11 @@ def main() -> int:
     p.add_argument("--report", default=None,
                    help="report path (default: <dest>/report.md; stdout on --dry-run)")
     p.add_argument("--dry-run", action="store_true", help="write nothing, print the report")
+    p.add_argument("--force", action="store_true",
+                   help="overwrite skills that are already staged (erases hand fixes)")
+    p.add_argument("--check", action="store_true",
+                   help="compare SOURCES.json with the source repo; exit 1 if any "
+                        "staged skill is stale or its source has uncommitted changes")
     p.add_argument("--strict", action="store_true",
                    help="exit 1 if any ⚠ or ❌ item remains in the report")
     a = p.parse_args()
@@ -514,6 +608,8 @@ def main() -> int:
     if not repo.is_dir():
         print(f"error: repo not found: {repo}", file=sys.stderr)
         return 2
+    if a.check:
+        return check_sources(repo, dest)
     if not a.skills and not a.all:
         print("error: pass skills or --all", file=sys.stderr)
         return 2
@@ -539,10 +635,11 @@ def main() -> int:
             blocks = parse_frontmatter(fm_probe)[0]
             base = next((b[1].strip() for b in blocks if b[0] == "name"), name)
             try_name = base + RENAME_SUFFIX if base in BLOCKLIST else base
-            existing = dest / try_name
-            if existing.exists() and not a.dry_run:
-                print(f"note: {existing} already exists; managed files overwritten",
-                      file=sys.stderr)
+            existing = dest / "skills" / try_name
+            if existing.exists() and not a.dry_run and not a.force:
+                print(f"skip: {existing} is already staged and may carry hand fixes; "
+                      "pass --force to overwrite it", file=sys.stderr)
+                continue
             res = process_skill(repo, dest, name, siblings, a.dry_run)
             results.append(res)
             print(f"{'staged' if not a.dry_run else 'checked'}: "
@@ -554,6 +651,9 @@ def main() -> int:
         return 2 if failed else 3
 
     write_notice(dest, results, a.dry_run)
+    if not a.dry_run:
+        write_sources(repo, dest, results)
+        write_manifest(dest)
     report = build_report(results, sys.argv, a.dry_run, dest)
 
     if a.dry_run:

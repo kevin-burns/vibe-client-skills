@@ -1,0 +1,32 @@
+{
+  "convert-to-webp": {
+    "commit": "db04452",
+    "dirty": false,
+    "source": "convert-to-webp",
+    "tree": "ff9cf7ab6364e72662edee1012719b820553635c"
+  },
+  "hook-and-human": {
+    "commit": "db04452",
+    "dirty": false,
+    "source": "hook-and-human",
+    "tree": "a23f000aea3e7aa2d08cfebaf31af54fef4a34a0"
+  },
+  "markdown-converter": {
+    "commit": "db04452",
+    "dirty": false,
+    "source": "markdown-converter",
+    "tree": "339fa62ae77f0aad8870930958579a5b96ece19a"
+  },
+  "readability-vibe": {
+    "commit": "db04452",
+    "dirty": false,
+    "source": "readability",
+    "tree": "d45c254ccc5415aa301da84a1481ffc97bddfaa6"
+  },
+  "report-builder": {
+    "commit": "db04452",
+    "dirty": false,
+    "source": "report-builder",
+    "tree": "95d92c0523e8ad0db30e4d186008a9e00e7996d4"
+  }
+}

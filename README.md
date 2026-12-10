@@ -4,10 +4,22 @@ The Vibe port of [claude-skills](../claude-skills) — the same MIT-licensed ski
 staged for Mistral Vibe instead of Claude Code. Each skill is a self-contained
 directory with a `SKILL.md`; some bundle scripts or reference files.
 
-Skills are never called by name: they trigger when the request matches the
-`description` in their frontmatter. To use them in Vibe, import a skill
-account-side (Context > Skills, or in-chat via skill-creator) pointing at its
-`SKILL.md` content — the porter only stages this repo; it cannot push imports.
+This repo is an [Agent Plugins 1.0](https://agent-plugins.org/) plugin, the format
+[Vibe Code loads](https://docs.mistral.ai/vibe/code/cli/plugins): `plugin.json` at the
+root and one directory per skill under `skills/`. Vibe exposes each skill as
+`vibe-skills:<name>`, so `/vibe-skills:pg-capacity` runs it from the prompt, and the agent
+can also load it on its own from the description.
+
+claude-skills itself cannot be loaded this way: Agent Plugins 1.0 finds skills only under
+`skills/`, and claude-skills keeps them at its root and carries both `.claude-plugin/` and
+`.codex-plugin/` markers, which Vibe refuses to load together. Hence the copies here.
+
+To install it, link or copy this directory to `~/.vibe/plugins/vibe-skills/`, start a new
+session (or run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any
+file or symlink inside a plugin that resolves outside it, so link the whole directory,
+not the skills inside it.
+
+Not every claude-skills skill belongs here. Each port is chosen, not swept in.
 
 ## Porting workflow
 
@@ -17,7 +29,7 @@ Claude skills into this repo:
 ```
 skill-porter.py SKILL... [--all] [--repo ~/Developer/claude-skills]
                 [--dest ~/Developer/vibe-skills] [--report report.md]
-                [--dry-run] [--strict]
+                [--dry-run] [--strict] [--force] [--check]
 ```
 
 Per skill it applies only mechanical translations, then reports. Two hard rules:
@@ -28,10 +40,21 @@ Per skill it applies only mechanical translations, then reports. Two hard rules:
 2. **Path rewrites point into `vibe-skills/<name>/`**, never at
    `~/.claude/skills/...`, so each skill is a self-contained package.
 
+Three guards, added 2026-12-10:
+
+- **A staged skill is not overwritten without `--force`.** Staged skills carry hand fixes
+  (see `PORTING-NOTES.md`); a re-port would erase them silently.
+- **`SOURCES.json` records where each port came from**: the claude-skills commit and the
+  git tree hash of the skill's directory.
+- **`skill-porter.py --check`** compares those tree hashes with claude-skills now, prints
+  OK / STALE / DIRTY / GONE per skill and the skills not ported, and exits 1 if any port
+  is out of date.
+
 What the pipeline does per skill:
 
-- **Frontmatter**: keeps `name`/`description`, moves `license` to
-  [`NOTICE.md`](./NOTICE.md), drops `allowed-tools` with a warning, renames
+- **Frontmatter**: keeps `name`, `description`, `license` (also listed in
+  [`NOTICE.md`](./NOTICE.md)) and `allowed-tools`, which Vibe reads but does not enforce;
+  Claude tool names in it are flagged for mapping. Renames
   names that collide with Vibe built-ins (blocklist at the top of the script,
   e.g. `readability` → `readability-vibe`).
 - **Asset copy**: `SKILL.md` plus `scripts/`, `references/`, `assets/`,
@@ -61,21 +84,32 @@ Pilot batch (all exercises of the three problem classes):
 | `report-builder` | `render.py` prefers jinja2 (PEP 723, `uv run` on your machine) and falls back to a built-in stdlib engine when it's missing, so it also runs in the Vibe sandbox; verified against the starter template incl. XSS-escape cases |
 | `hook-and-human` | prose port; `allowed-tools` header dropped, no other changes needed |
 
-The remaining ~28 claude-skills are not ported yet. Run
-`python3 skill-porter.py --all` to stage them mechanically, then work the ⚠/❌
-buckets in the generated report the same way (see
-[`PORTING-NOTES.md`](./PORTING-NOTES.md) for how the pilot items were resolved).
+The other claude-skills are not ported. Port a chosen skill with
+`python3 skill-porter.py <name>`, work the ⚠/❌ buckets in the report (see
+[`PORTING-NOTES.md`](./PORTING-NOTES.md) for how the pilot items were resolved), and run
+`--check` before each release.
+
+Open questions, to settle inside Vibe:
+
+- **Whether the sandbox rules apply to Vibe Code.** The pilot found no pip or uv and a
+  stdlib-only Python 3.12, and the porter rewrites `uv run` to `python3` on that basis.
+  Vibe Code runs on the local machine, where uv may exist; test one `uv run` skill there.
+- **Whether the rename blocklist is still needed.** It lists Le Chat built-ins; plugin
+  skills are prefixed with the plugin name, so they may not collide at all.
+- The pilot skills lost `license` and `allowed-tools` under the old frontmatter rule.
 
 ## Layout
 
 ```
 vibe-skills/
+├── plugin.json          # Agent Plugins 1.0 manifest
+├── SOURCES.json         # per skill: source commit and tree hash
 ├── skill-porter.py      # the porter (stdlib-only)
 ├── report.md            # porter output for the pilot batch (Phase 1)
 ├── PORTING-NOTES.md     # how every ⚠/❌ was resolved (Phase 2)
 ├── NOTICE.md            # per-skill licenses, generated from frontmatter
 ├── LICENSE              # MIT
-└── <skill>/
+└── skills/<skill>/
     ├── SKILL.md
     ├── README.md        # where the source had one
     ├── scripts/         # where the source had them
