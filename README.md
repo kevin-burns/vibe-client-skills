@@ -54,7 +54,7 @@ Homebrew and macOS tools, since Code runs on the local machine, and rewrites ski
 to `~/.vibe/plugins/vibe-skills/skills/<name>`. `--target work` applies the Vibe Work
 sandbox rules below (stdlib `python3`, no uv or Homebrew). The five pilot skills were
 first ported for Work (`report-pilot-work.md`, `PORTING-NOTES.md`) and re-ported for Code
-on 2026-12-10 (`report-pilot-code.md`); their Work hand fixes, including the stdlib
+on 2026-12-10 (`report-code.md`); their Work hand fixes, including the stdlib
 render engine in report-builder, are in git history at `757e298`. Renames for Le Chat
 collisions apply only to `--target work`, so `readability` keeps its name.
 

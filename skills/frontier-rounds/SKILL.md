@@ -3,8 +3,6 @@ name: frontier-rounds
 description: >-
   Interview the user in breadth-first rounds until a design is settled, asking every question whose prerequisites are already answered in one batch. Use to stress-test a plan, design, spec or decision before work starts: "grill me", "poke holes in this", "what am I missing", "interrogate this plan". Produces settled decisions, not deliverables. Open-ended idea generation is superpowers:brainstorming.
 license: MIT
-allowed-tools: Read, Grep, Glob, AskUserQuestion, Agent
-
 ---
 # Frontier Rounds
 

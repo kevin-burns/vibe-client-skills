@@ -220,6 +220,8 @@ def rebuild_frontmatter(blocks, new_name: str) -> str:
     out = ["---"]
     emitted_name = False
     for key, head, conts, _ in blocks:
+        if key == "allowed-tools" and TARGET == "code":
+            continue  # Claude tool names; Vibe reads the key but does not enforce it
         if key == "name":
             out.append(f"name: {new_name}")
             emitted_name = True
@@ -423,10 +425,15 @@ def process_skill(repo: Path, dest: Path, src_name: str, siblings: set,
             base = head.strip()
             sr.name = base
         elif key == "allowed-tools":
-            sr.warn.append(Item(
-                "SKILL.md", ln,
-                f"frontmatter: allowed-tools ({head}) kept; Vibe reads it but does not "
-                "enforce it, and Claude tool names mean nothing to Vibe — map or drop"))
+            if TARGET == "code":
+                sr.ok.append(Item("SKILL.md", ln,
+                                  f"frontmatter: allowed-tools ({head}) dropped; Claude "
+                                  "tool names, and Vibe does not enforce the key"))
+            else:
+                sr.warn.append(Item(
+                    "SKILL.md", ln,
+                    f"frontmatter: allowed-tools ({head}) kept; Vibe reads it but does "
+                    "not enforce it, and Claude tool names mean nothing to Vibe"))
         elif key not in KEEP_FRONTMATTER:
             sr.warn.append(Item("SKILL.md", ln,
                                 f"frontmatter: unknown key `{key}` kept; check Vibe import"))
