@@ -14,10 +14,18 @@ claude-skills itself cannot be loaded this way: Agent Plugins 1.0 finds skills o
 `skills/`, and claude-skills keeps them at its root and carries both `.claude-plugin/` and
 `.codex-plugin/` markers, which Vibe refuses to load together. Hence the copies here.
 
-To install it, link or copy this directory to `~/.vibe/plugins/vibe-skills/`, start a new
-session (or run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any
-file or symlink inside a plugin that resolves outside it, so link the whole directory,
-not the skills inside it.
+Vibe has two products, and they load skills differently:
+
+- **Vibe Code** (the CLI, and Code mode in the desktop app) reads local plugin folders.
+  Link or copy this directory to `~/.vibe/plugins/vibe-skills/`, start a new session (or
+  run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any file or
+  symlink inside a plugin that resolves outside it, so link the whole directory, not the
+  skills inside it.
+- **Vibe Work** (the assistant) does not read local folders. Its skills live in the
+  account's own registry: create one under Context > Skills > New skill, or ask the
+  assistant to create it, and paste in a skill's `SKILL.md`. It is invoked with `/` or
+  `@`. Scripts there run in Work's sandbox, which the pilot found to have Python 3.12
+  (standard library only), Node, and no pip or uv.
 
 Not every claude-skills skill belongs here. Each port is chosen, not swept in.
 
@@ -91,9 +99,11 @@ The other claude-skills are not ported. Port a chosen skill with
 
 Open questions, to settle inside Vibe:
 
-- **Whether the sandbox rules apply to Vibe Code.** The pilot found no pip or uv and a
-  stdlib-only Python 3.12, and the porter rewrites `uv run` to `python3` on that basis.
-  Vibe Code runs on the local machine, where uv may exist; test one `uv run` skill there.
+- **One tree, two runtimes.** The pilot's sandbox finding (no pip or uv, stdlib-only
+  Python) was made in Vibe Work, and the porter rewrites `uv run` to `python3` on that
+  basis. Vibe Code runs on the local machine, where uv may exist. A script that is
+  stdlib-only runs in both under `python3`; one with dependencies runs only in Code, and
+  needs a stdlib fallback (as report-builder's `render.py` has) to work in Work.
 - **Whether the rename blocklist is still needed.** It lists Le Chat built-ins; plugin
   skills are prefixed with the plugin name, so they may not collide at all.
 - The pilot skills lost `license` and `allowed-tools` under the old frontmatter rule.
