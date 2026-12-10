@@ -21,7 +21,11 @@ Vibe has two products, and they load skills differently:
   run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any file or
   symlink inside a plugin that resolves outside it, so link the whole directory, not the
   skills inside it. This reaches local sessions only: Code's remote sessions run in a
-  cloud sandbox against a GitHub repo and do not see `~/.vibe/plugins`.
+  cloud sandbox against a GitHub repo and do not see `~/.vibe/plugins`. Each session
+  works from its own copy of the plugin, taken when it starts (under
+  `~/.vibe/logs/session/plugins/packages/`), so an edit reaches only sessions started
+  after it. The CLI has `/reload-plugins`; Vibe Desktop has no such command, so start a
+  new session or toggle the plugin off and on under Plugins in the sidebar.
 - **Vibe Work** (the assistant) does not read local folders. Its skills live in the
   account's own registry: create one under Context > Skills > New skill, or ask the
   assistant to create it, and paste in a skill's `SKILL.md`. It is invoked with `/` or
