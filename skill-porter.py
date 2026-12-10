@@ -661,7 +661,7 @@ def build_report(results: list[SkillResult], argv: list[str], dry_run: bool,
     out = ["# Vibe Skills porting report", "",
            f"Command: `{' '.join(argv)}`",
            f"Target: Vibe {TARGET.title()}",
-           f"Destination: `{dest}`" + (" (dry run, nothing written)" if dry_run else ""),
+           f"Destination: `{dest.name}`" + (" (dry run, nothing written)" if dry_run else ""),
            "",
            "Line numbers refer to the **source** files.",
            "",
@@ -706,7 +706,7 @@ def main() -> int:
     p.add_argument("--dest", default=str(Path.home() / "Developer/vibe-skills"),
                    help="destination Vibe skills repo")
     p.add_argument("--report", default=None,
-                   help="report path (default: <dest>/report.md; stdout on --dry-run)")
+                   help="report path (default: <dest>/docs/report-code.md; stdout on --dry-run)")
     p.add_argument("--dry-run", action="store_true", help="write nothing, print the report")
     p.add_argument("--target", choices=("code", "work"), default="code",
                    help="code: Vibe Code, local machine, keeps uv (default); "
@@ -783,7 +783,7 @@ def main() -> int:
     if a.dry_run:
         print(report)
     else:
-        rp = Path(a.report).expanduser() if a.report else dest / "report.md"
+        rp = Path(a.report).expanduser() if a.report else dest / "docs" / "report-code.md"
         rp.parent.mkdir(parents=True, exist_ok=True)
         rp.write_text(report, encoding="utf-8")
         print(f"report: {rp}", file=sys.stderr)

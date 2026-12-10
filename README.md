@@ -1,151 +1,104 @@
 # vibe-skills
 
-The Vibe port of [claude-skills](../claude-skills) — the same MIT-licensed skills,
-staged for Mistral Vibe instead of Claude Code. Each skill is a self-contained
-directory with a `SKILL.md`; some bundle scripts or reference files.
+![vibe-skills social card](images/social-preview.png)
 
-This repo is an [Agent Plugins 1.0](https://agent-plugins.org/) plugin, the format
-[Vibe Code loads](https://docs.mistral.ai/vibe/code/cli/plugins): `plugin.json` at the
-root and one directory per skill under `skills/`. Vibe exposes each skill as
-`vibe-skills:<name>`, so `/vibe-skills:pg-capacity` runs it from the prompt, and the agent
-can also load it on its own from the description.
+25 skills from [claude-skills](https://github.com/kevin-burns/claude-skills), packaged as a
+plugin for [Mistral Vibe Code](https://docs.mistral.ai/vibe/code). They cover writing, CV and
+job applications, planning, Postgres capacity, Terraform, Terragrunt and Azure, reports,
+diagrams and images.
 
-claude-skills itself cannot be loaded this way: Agent Plugins 1.0 finds skills only under
-`skills/`, and claude-skills keeps them at its root and carries both `.claude-plugin/` and
-`.codex-plugin/` markers, which Vibe refuses to load together. Hence the copies here.
+A skill is a folder with a `SKILL.md` file, sometimes with scripts and reference files. You do
+not call a skill by name. When your request matches a skill's description, Vibe loads the skill
+by itself. You can also start one by hand with `/vibe-skills:<name>`, for example
+`/vibe-skills:pg-capacity`.
 
-Vibe has two products, and they load skills differently:
+On 2026-12-10, all 25 skills loaded in the Code mode of Vibe Desktop, and the scripts that Vibe
+tried ran from the installed plugin.
 
-- **Vibe Code** (the CLI, and Code mode in the desktop app) reads local plugin folders.
-  Link or copy this directory to `~/.vibe/plugins/vibe-skills/`, start a new session (or
-  run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any file or
-  symlink inside a plugin that resolves outside it, so link the whole directory, not the
-  skills inside it. This reaches local sessions only: Code's remote sessions run in a
-  cloud sandbox against a GitHub repo and do not see `~/.vibe/plugins`. Each session
-  works from its own copy of the plugin, taken when it starts (under
-  `~/.vibe/logs/session/plugins/packages/`), so an edit reaches only sessions started
-  after it. The CLI has `/reload-plugins`; Vibe Desktop has no such command, so start a
-  new session or toggle the plugin off and on under Plugins in the sidebar.
-- **Vibe Work** (the assistant) does not read local folders. Its skills live in the
-  account's own registry: create one under Context > Skills > New skill, or ask the
-  assistant to create it, and paste in a skill's `SKILL.md`. It is invoked with `/` or
-  `@`. Scripts there run in Work's sandbox, which the pilot found to have Python 3.12
-  (standard library only), Node, and no pip or uv.
+This is an independent project. It is not made by Mistral AI, and Mistral AI does not endorse
+it.
 
-Not every claude-skills skill belongs here. Each port is chosen, not swept in.
+## Install
 
-## Porting workflow
+You need Vibe Code (the CLI, or Vibe Desktop in Code mode), `git`, and Python 3. Some skills
+also run their scripts with [`uv`](https://docs.astral.sh/uv/).
 
-`skill-porter.py` (stdlib-only, mirrors the `yt_transcribe` shape) stages
-Claude skills into this repo:
+> Install the plugin at `~/.vibe/plugins/vibe-skills` exactly. The skills find their scripts at
+> this path.
 
-```
-skill-porter.py SKILL... [--all] [--repo ~/Developer/claude-skills]
-                [--dest ~/Developer/vibe-skills] [--report report.md]
-                [--dry-run] [--strict] [--force] [--check]
-```
+1. Make the plugins folder:
 
-Per skill it applies only mechanical translations, then reports. Two hard rules:
+   ```sh
+   mkdir -p ~/.vibe/plugins
+   ```
 
-1. **The script never rewrites prose.** Token substitutions from the path and
-   vocabulary tables are applied verbatim; everything else is flagged for the
-   agent to fix in Phase 2 from the report.
-2. **Path rewrites point into `vibe-skills/<name>/`**, never at
-   `~/.claude/skills/...`, so each skill is a self-contained package.
+2. Clone this repository into it:
 
-**Target: Vibe Code** (decided 2026-12-10). `--target code`, the default, keeps `uv run`,
-Homebrew and macOS tools, since Code runs on the local machine, and rewrites skill paths
-to `~/.vibe/plugins/vibe-skills/skills/<name>`. `--target work` applies the Vibe Work
-sandbox rules below (stdlib `python3`, no uv or Homebrew). The five pilot skills were
-first ported for Work (`report-pilot-work.md`, `PORTING-NOTES.md`) and re-ported for Code
-on 2026-12-10 (`report-code.md`); their Work hand fixes, including the stdlib
-render engine in report-builder, are in git history at `757e298`. Renames for Le Chat
-collisions apply only to `--target work`, so `readability` keeps its name.
+   ```sh
+   git clone https://github.com/kevin-burns/vibe-client-skills.git ~/.vibe/plugins/vibe-skills
+   ```
 
-**Hand fixes are patches.** A fix to a ported file is saved as `patches/<name>.patch`
-(`git diff -- skills/<name> > patches/<name>.patch`), and the porter re-applies it after
-every port, so `--force` reproduces the fixes instead of erasing them. If the source has
-changed under a fix, the patch fails, the run exits 2, and the skill is left unpatched for
-someone to look at. `report-code.md` describes the ports before patching; the judgement
-items left in it are deliberate (graded eval results naming Claude models, dated history,
-links to c7search's repository).
+3. Start a new Vibe Code session.
+4. Run `/plugins`. Make sure that `vibe-skills` is in the list.
+5. Run `/skills`. Make sure that 25 skills show, and that none is under "Failed to load".
 
-Three guards, added 2026-12-10:
+To update, run `git -C ~/.vibe/plugins/vibe-skills pull`. Then start a new session.
 
-- **A staged skill is not overwritten without `--force`.** Staged skills carry hand fixes
-  (see `PORTING-NOTES.md`); a re-port would erase them silently.
-- **`SOURCES.json` records where each port came from**: the claude-skills commit and the
-  git tree hash of the skill's directory.
-- **`skill-porter.py --check`** compares those tree hashes with claude-skills now, prints
-  OK / STALE / DIRTY / GONE per skill and the skills not ported, and exits 1 if any port
-  is out of date.
+To uninstall, delete the `~/.vibe/plugins/vibe-skills` folder.
 
-What the pipeline does per skill:
+### Where the plugin works
 
-- **Frontmatter**: keeps `name`, `description`, `license` (also listed in
-  [`NOTICE.md`](./NOTICE.md)) and `allowed-tools`, which Vibe reads but does not enforce;
-  Claude tool names in it are flagged for mapping. Renames
-  names that collide with Vibe built-ins (blocklist at the top of the script,
-  e.g. `readability` → `readability-vibe`; `--target work` only).
-- **Asset copy**: `SKILL.md` plus `scripts/`, `references/`, `assets/`,
-  READMEs. Skips `evals/`, `fixtures/`, `tests/`, `.pytest_cache/`,
-  `*workspace*` by default.
-- **Path table**: `~/.claude/skills/x`, `$HOME/.agents/x`, `~/.codex/x` →
-  `vibe-skills/<name>`.
-- **Vocabulary table**: `TodoWrite` → `Checklist`, `WebFetch` → `open_url`,
-  `Read(` → `read_file(`, `Bash` → `the sandbox bash tool`.
-- **uv contract**: `uv run`/`"$UV" run` invoking a skill script is seeded with
-  `python3`; `uv`/`uvx` provisioning is flagged (the Vibe sandbox has plain
-  python3 but no uv).
-- **Report** ([`report.md`](./report.md)): per skill, four buckets — ✅ translated
-  mechanically, ⚠ needs agent judgement (with line numbers and reason), ❌
-  unportable as-is, 📄 scripts needing sandbox conversion with a one-line
-  contract note. `--strict` fails while any ⚠/❌ remains.
+- **Local Code sessions** load the plugin: the CLI, and Vibe Desktop when it runs the session
+  on your machine.
+- **Remote Code sessions** run in a cloud sandbox. They do not see a folder on your machine.
+- **Vibe Work** does not read local plugin folders. Work keeps its skills in your account.
 
-## Status
+Each session uses a copy of the plugin that it makes when it starts. A change to the files
+reaches only the sessions that start after the change. In the CLI, `/reload-plugins` also
+loads the change. Vibe Desktop has no such command.
 
-Pilot batch, as first ported for Vibe Work (superseded for Code; see above):
+## The skills
 
-| skill | portability notes |
-|---|---|
-| `convert-to-webp` | ❌ test case: no converter ships inside the Vibe sandbox; rewrote to detect cwebp/sips/ffmpeg and say so when none exists |
-| `markdown-converter` | uvx → pip-once where installs are allowed; inside Vibe its native file reading covers PDF/Word/PPT/Excel |
-| `readability-vibe` | renamed (Vibe collision); `cohesion_report.py` is stdlib-only and verified to run in the sandbox under plain python3; second-reader step rewritten for a fresh conversation |
-| `report-builder` | `render.py` prefers jinja2 (PEP 723, `uv run` on your machine) and falls back to a built-in stdlib engine when it's missing, so it also runs in the Vibe sandbox; verified against the starter template incl. XSS-escape cases |
-| `hook-and-human` | prose port; `allowed-tools` header dropped, no other changes needed |
+| Area | Skill | What it does |
+|---|---|---|
+| Writing | [`clear-and-human`](skills/clear-and-human) | Writes, reviews or rewrites prose so that it reads like a person wrote it. Has an STE mode for procedures. |
+| | [`readability`](skills/readability) | Finds where a reader loses the thread of a draft, and gets a second, fresh reading. |
+| | [`hook-and-human`](skills/hook-and-human) | Writes or reviews marketing copy that stays human. |
+| CV and jobs | [`cv-and-human`](skills/cv-and-human) | Tailors a CV or a LinkedIn profile for applicant tracking systems and recruiter search. |
+| | [`cv-evidence-base`](skills/cv-evidence-base) | Recovers evidence that is not on a CV, and finds the roles a person is credible for. |
+| | [`cv-cover-letter`](skills/cv-cover-letter) | Drafts a cover letter that makes only claims the applicant's own records support. |
+| Planning | [`frontier-rounds`](skills/frontier-rounds) | Interviews you in rounds until a design is settled. |
+| | [`spec-ready`](skills/spec-ready) | Checks that a plan is ready, then writes the PRD and the spec. |
+| | [`spec-to-tickets`](skills/spec-to-tickets) | Turns a spec into prioritised, vertical slices to build. |
+| | [`adr-author`](skills/adr-author) | Writes an architecture decision record that names exactly what it decides. |
+| | [`business-plan`](skills/business-plan) | Builds a business plan, a one-page summary and an investor pitch from an idea. |
+| Databases | [`pg-capacity`](skills/pg-capacity) | Checks whether a Postgres database has enough connections, with Little's Law. |
+| Cloud and IaC | [`terraform-registry`](skills/terraform-registry) | Looks up modules and resource attributes in the Terraform Registry. |
+| | [`tofu-registry`](skills/tofu-registry) | Looks up modules, providers and resources in the OpenTofu Registry. |
+| | [`terragrunt-skill`](skills/terragrunt-skill) | Generates, validates, reviews and debugs Terragrunt 1.x configurations. |
+| | [`azadvertizer`](skills/azadvertizer) | Looks up Azure Policy, RBAC and Entra roles and API permissions offline, from AzAdvertizer's data. |
+| Docs and data | [`source-snapshot`](skills/source-snapshot) | Fetches a page or an API result once and keeps a pinned copy in the repository. |
+| | [`markdown-converter`](skills/markdown-converter) | Converts PDF, Office, HTML and other files to Markdown. |
+| | [`report-builder`](skills/report-builder) | Builds a single-page HTML report or dashboard from data. |
+| | [`ux-audit`](skills/ux-audit) | Audits a web page for usability and accessibility. |
+| Images and diagrams | [`excalidraw-diagram`](skills/excalidraw-diagram) | Makes Excalidraw diagrams that show an argument. |
+| | [`nano-banana-pro-json`](skills/nano-banana-pro-json) | Generates and edits images with Google's Nano Banana models. |
+| | [`social-image-prep`](skills/social-image-prep) | Resizes an image for LinkedIn, Bluesky, Reddit and other platforms. |
+| | [`convert-to-webp`](skills/convert-to-webp) | Converts images to WebP. |
+| Travel | [`travel-planning`](skills/travel-planning) | Turns a trip request into a day-by-day plan with a budget. |
 
-The other claude-skills are not ported. Port a chosen skill with
-`python3 skill-porter.py <name>`, work the ⚠/❌ buckets in the report (see
-[`PORTING-NOTES.md`](./PORTING-NOTES.md) for how the pilot items were resolved), and run
-`--check` before each release.
+When a skill needs an API key or a command-line tool, its `SKILL.md` says so.
 
-Open questions, to settle inside Vibe:
+## How the port works
 
-- **One tree, two runtimes.** The pilot's sandbox finding (no pip or uv, stdlib-only
-  Python) was made in Vibe Work, and the porter rewrites `uv run` to `python3` on that
-  basis. Vibe Code runs on the local machine, where uv may exist. A script that is
-  stdlib-only runs in both under `python3`; one with dependencies runs only in Code, and
-  needs a stdlib fallback to work in Work (report-builder's Work-era `render.py` had one;
-it is in history at `757e298`).
-- **Whether the rename blocklist is still needed.** It lists Le Chat built-ins; plugin
-  skills are prefixed with the plugin name, so they may not collide at all.
-- The pilot skills lost `license` and `allowed-tools` under the old frontmatter rule.
+I write the skills for Claude Code, in [claude-skills](https://github.com/kevin-burns/claude-skills).
+A script, `skill-porter.py`, copies them here and changes only what Vibe needs. It changes
+paths to point at the installed plugin, and it changes Claude tool names to Vibe tool names.
+It flags what needs a person to decide. The script keeps hand fixes as patches, so a new port
+applies them again. `SOURCES.json` records the source commit of each skill, so a stale copy shows up.
+The details are in [`docs/MAINTAINING.md`](docs/MAINTAINING.md).
 
-## Layout
+## Licence
 
-```
-vibe-skills/
-├── plugin.json          # Agent Plugins 1.0 manifest
-├── SOURCES.json         # per skill: source commit and tree hash
-├── skill-porter.py      # the porter (stdlib-only)
-├── report.md            # porter output for the pilot batch (Phase 1)
-├── PORTING-NOTES.md     # how every ⚠/❌ was resolved (Phase 2)
-├── NOTICE.md            # per-skill licenses, generated from frontmatter
-├── LICENSE              # MIT
-└── skills/<skill>/
-    ├── SKILL.md
-    ├── README.md        # where the source had one
-    ├── scripts/         # where the source had them
-    ├── references/
-    └── assets/
-```
+MIT, the same as claude-skills. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md). Skills
+that wrap an external tool credit it in their own **Provenance** section.

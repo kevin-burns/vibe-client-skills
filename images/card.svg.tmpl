@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="9" stdDeviation="13" flood-color="#0b0d12" flood-opacity="0.22"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FF8204"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="640" fill="#FFFFFF"/>
+  <rect x="48" y="40" width="1184" height="560" rx="16" fill="#12151D" filter="url(#shadow)"/>
+  <circle cx="80" cy="74" r="9" fill="#FF6159"/>
+  <circle cx="110" cy="74" r="9" fill="#FEB93F"/>
+  <circle cx="140" cy="74" r="9" fill="#3EC252"/>
+  <text x="640" y="81" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="19" font-weight="700" fill="#8A8B92">vibe-skills — claude-skills, packaged as a Vibe Code plugin</text>
+
+  <!-- LEFT: source folder -> porter -> plugin folder -->
+  <g font-family="Menlo, DejaVu Sans Mono, monospace">
+    <rect x="96" y="168" width="214" height="150" rx="10" fill="none" stroke="#4F92C6" stroke-width="4"/>
+    <text x="114" y="204" font-size="19" font-weight="700" fill="#4F92C6">claude-skills/</text>
+    <text x="130" y="240" font-size="16" fill="#D4D8DD">pg-capacity/</text>
+    <text x="130" y="268" font-size="16" fill="#D4D8DD">spec-ready/</text>
+    <text x="130" y="296" font-size="16" fill="#85898F">…</text>
+
+    <line x1="203" y1="330" x2="203" y2="372" stroke="#FF8204" stroke-width="5" marker-end="url(#arrow)"/>
+    <text x="222" y="360" font-size="15" fill="#FF8204">skill-porter.py</text>
+
+    <rect x="96" y="392" width="300" height="176" rx="10" fill="none" stroke="#FF8204" stroke-width="4"/>
+    <text x="114" y="428" font-size="19" font-weight="700" fill="#FF8204">vibe-skills/</text>
+    <text x="130" y="462" font-size="16" fill="#D4D8DD">plugin.json</text>
+    <text x="130" y="490" font-size="16" fill="#D4D8DD">skills/  ({{COUNT}})</text>
+    <text x="130" y="518" font-size="16" fill="#D4D8DD">patches/</text>
+    <text x="130" y="546" font-size="16" fill="#D4D8DD">SOURCES.json</text>
+  </g>
+
+  <!-- RIGHT: wordmark, claim, prompt, skill list -->
+  <text x="470" y="222" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="64" font-weight="700">
+    <tspan fill="#FF8204">vibe</tspan><tspan fill="#FFFFFF">-skills</tspan>
+  </text>
+  <text x="474" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" fill="#85898F">{{COUNT}} skills from claude-skills, for Mistral Vibe Code</text>
+
+  <text x="474" y="344" xml:space="preserve" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="24"><tspan fill="#71BD86">&gt;</tspan><tspan fill="#D4D8DD"> /vibe-skills:pg-capacity</tspan></text>
+
+  <rect x="470" y="372" width="712" height="168" rx="10" fill="none" stroke="#262B34" stroke-width="3"/>
+  <g font-family="Menlo, DejaVu Sans Mono, monospace" font-size="17" xml:space="preserve">
+    <text x="494" y="410"><tspan fill="#71BD86">writing </tspan><tspan fill="#D4D8DD">  clear-and-human · readability</tspan></text>
+    <line x1="494" y1="426" x2="1160" y2="426" stroke="#262B34" stroke-width="2"/>
+    <text x="494" y="456"><tspan fill="#71BD86">planning</tspan><tspan fill="#D4D8DD">  spec-ready · spec-to-tickets · adr-author</tspan></text>
+    <line x1="494" y1="472" x2="1160" y2="472" stroke="#262B34" stroke-width="2"/>
+    <text x="494" y="502"><tspan fill="#71BD86">infra   </tspan><tspan fill="#D4D8DD">  pg-capacity · terragrunt-skill · tofu-registry</tspan></text>
+  </g>
+
+  <text x="474" y="572" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#5E626A">Agent Plugins 1.0 · MIT · independent, not made by Mistral AI</text>
+</svg>

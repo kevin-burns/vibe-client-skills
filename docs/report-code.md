@@ -2,7 +2,7 @@
 
 Command: `skill-porter.py adr-author azadvertizer business-plan clear-and-human convert-to-webp cv-and-human cv-cover-letter cv-evidence-base excalidraw-diagram frontier-rounds hook-and-human markdown-converter nano-banana-pro-json pg-capacity readability report-builder social-image-prep source-snapshot spec-ready spec-to-tickets terraform-registry terragrunt-skill tofu-registry travel-planning ux-audit --force --report report-code.md`
 Target: Vibe Code
-Destination: `/Users/kevinburns/Developer/vibe-skills`
+Destination: `vibe-skills`
 
 Line numbers refer to the **source** files.
 
