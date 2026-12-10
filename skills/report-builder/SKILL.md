@@ -111,14 +111,14 @@ Don't assert a current Bootstrap/Chart.js/Plotly version or a chart-config field
 memory — these drift. Confirm the version and the option name before pinning:
 
 ```bash
-# resolve then fetch — see the c7search skill (avoid `ask`)
+# resolve then fetch with the c7search CLI, if it is installed (avoid `ask`)
 LIB=$(c7search resolve --library-name "chart.js" "bar chart options" --json --limit 1 | jq -r '.[0].id')
 c7search docs "$LIB" --topic "bar chart options" --tokens 3000
 ```
 
 Or check the official docs/CDN. If you can't verify, leave the version as a clearly-marked
-placeholder rather than inventing a number. (Defer to the `fact-verifier` agent when a
-version gates the build.)
+placeholder rather than inventing a number. (When a
+version gates the build, check it against the library's release notes too.)
 
 ## Files in this skill
 

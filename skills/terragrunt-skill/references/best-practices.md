@@ -152,7 +152,7 @@ plan → review → apply gate.
 run `plan`, surface it for review, and let the pipeline apply — **never** `apply` (or
 `apply -auto-approve` outside the controlled `run --all` stack flow) directly against prod.
 The agent-side discipline (generate IaC not direct cloud changes; query state before acting;
-plan→review→apply; never apply/push directly) lives in the **dev-fleet** skill — follow it.
+plan→review→apply; never apply/push directly) applies to every agent that drives it.
 
 **Antipatterns:**
 - Humans with standing write/apply access to production

@@ -211,7 +211,7 @@ older Python gives a one-line message in plain text (not JSON) and exit 2.
 
 - It is a **producer** for the `source-snapshot` skill. Its cached payloads are the
   snapshots.
-- It is a **tier-1/2 source** for the `fact-verifier` agent. That agent can cite a module
+- It is a **tier-1/2 source** for a fact-checking reviewer. A reviewer can cite a module
   input or a resource attribute from a cached payload, repeatably and offline. It does not
   need to guess or scrape.
 - Keep project-specific logic (catalog audit, scaffolding, organisation conventions) in

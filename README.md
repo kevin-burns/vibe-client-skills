@@ -58,6 +58,14 @@ on 2026-12-10 (`report-code.md`); their Work hand fixes, including the stdlib
 render engine in report-builder, are in git history at `757e298`. Renames for Le Chat
 collisions apply only to `--target work`, so `readability` keeps its name.
 
+**Hand fixes are patches.** A fix to a ported file is saved as `patches/<name>.patch`
+(`git diff -- skills/<name> > patches/<name>.patch`), and the porter re-applies it after
+every port, so `--force` reproduces the fixes instead of erasing them. If the source has
+changed under a fix, the patch fails, the run exits 2, and the skill is left unpatched for
+someone to look at. `report-code.md` describes the ports before patching; the judgement
+items left in it are deliberate (graded eval results naming Claude models, dated history,
+links to c7search's repository).
+
 Three guards, added 2026-12-10:
 
 - **A staged skill is not overwritten without `--force`.** Staged skills carry hand fixes
@@ -113,7 +121,8 @@ Open questions, to settle inside Vibe:
   Python) was made in Vibe Work, and the porter rewrites `uv run` to `python3` on that
   basis. Vibe Code runs on the local machine, where uv may exist. A script that is
   stdlib-only runs in both under `python3`; one with dependencies runs only in Code, and
-  needs a stdlib fallback (as report-builder's `render.py` has) to work in Work.
+  needs a stdlib fallback to work in Work (report-builder's Work-era `render.py` had one;
+it is in history at `757e298`).
 - **Whether the rename blocklist is still needed.** It lists Le Chat built-ins; plugin
   skills are prefixed with the plugin name, so they may not collide at all.
 - The pilot skills lost `license` and `allowed-tools` under the old frontmatter rule.

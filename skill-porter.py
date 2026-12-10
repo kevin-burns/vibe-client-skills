@@ -550,6 +550,29 @@ def write_notice(dest: Path, results: list[SkillResult], dry_run: bool) -> None:
     notice.write_text("\n".join(lines), encoding="utf-8")
 
 
+# --- hand fixes ---------------------------------------------------------------
+
+def apply_patch(dest: Path, name: str) -> bool:
+    """Re-apply patches/<name>.patch, the hand fixes, after a port.
+
+    Hand fixes live as patches so a re-port reproduces them instead of erasing
+    them. Make one with: git diff -- skills/<name> > patches/<name>.patch
+    A patch that no longer applies means the source changed under the fix:
+    the port is left unpatched and the run fails, so someone looks.
+    """
+    patch = dest / "patches" / f"{name}.patch"
+    if not patch.exists():
+        return True
+    r = subprocess.run(["git", "-C", str(dest), "apply", "--whitespace=nowarn",
+                        str(patch.relative_to(dest))], capture_output=True, text=True)
+    if r.returncode:
+        print(f"error: {patch.name} no longer applies; {name} is staged WITHOUT its "
+              f"hand fixes:\n{r.stderr.strip()}", file=sys.stderr)
+        return False
+    print(f"patched: {name}", file=sys.stderr)
+    return True
+
+
 # --- provenance and manifest --------------------------------------------------
 
 SOURCES = "SOURCES.json"
@@ -741,6 +764,8 @@ def main() -> int:
                 continue
             res = process_skill(repo, dest, name, siblings, a.dry_run)
             results.append(res)
+            if not a.dry_run and not apply_patch(dest, res.name):
+                failed = True
             print(f"{'staged' if not a.dry_run else 'checked'}: "
                   f"{res.src} -> {res.name}", file=sys.stderr)
         except SkillNotFound as e:

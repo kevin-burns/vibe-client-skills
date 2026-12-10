@@ -1,0 +1,43 @@
+diff --git a/skills/source-snapshot/README.md b/skills/source-snapshot/README.md
+index 1f4b414..643f2c4 100644
+--- a/skills/source-snapshot/README.md
++++ b/skills/source-snapshot/README.md
+@@ -7,7 +7,7 @@ Part of [claude-skills](../../README.md).
+ 
+ ## What it does
+ 
+-Same input → same artifact → same downstream behaviour. Live `WebFetch` on every run is
++Same input → same artifact → same downstream behaviour. A live web fetch on every run is
+ the non-determinism this removes.
+ 
+ ```bash
+diff --git a/skills/source-snapshot/SKILL.md b/skills/source-snapshot/SKILL.md
+index a9dae38..c3dea0c 100644
+--- a/skills/source-snapshot/SKILL.md
++++ b/skills/source-snapshot/SKILL.md
+@@ -10,14 +10,14 @@ license: MIT
+ The core move: **separate retrieval from consumption.** Retrieve once,
+ deterministically, into a pinned artifact with provenance. Then agents and the LLM read
+ the *artifact*, never the live source. Same input → same artifact → same downstream
+-behavior. Live `WebFetch`/MCP on every run is the non-determinism you're removing.
++behavior. A live web fetch or MCP call on every run is the non-determinism you're removing.
+ 
+ ## When to snapshot vs. fetch live
+ 
+ | Situation | Do |
+ |---|---|
+ | Fact gates a decision **and** is reused (docs, registry data, schemas, versions) | **Snapshot** to a pinned artifact, commit it |
+-| One-off exploration, throwaway lookup | Fetch live (`WebFetch`, MCP, `c7search`) — no artifact |
++| One-off exploration, throwaway lookup | Fetch live (web search or browser tool, MCP, the `c7search` CLI) — no artifact |
+ | Value changes the build output if it drifts (IaC generation, pinned deps) | **Snapshot + pin a version**; refresh on a cadence, never live-per-run |
+ 
+ If you find yourself fetching the same URL/endpoint across runs, that's the signal to
+@@ -138,7 +138,7 @@ Resilience is covered by `evals/` (the no-markitdown / no-defuddle matrix) — r
+ 
+ ## How this feeds the fleet
+ 
+-Snapshots are `fact-verifier`'s **tier-1 sources**: a committed `registry-snapshot.json`
++Snapshots are **tier-1 sources** for any fact check: a committed `registry-snapshot.json`
+ or cached doc lets it cite `snapshot.json:line` deterministically and offline, instead of
+ hitting the network and hoping. Build the retriever once; reuse the artifact across many
+ agent runs. See `docs/agent-fleet-architecture.md`.

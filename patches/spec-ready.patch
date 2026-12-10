@@ -1,0 +1,13 @@
+diff --git a/skills/spec-ready/SKILL.md b/skills/spec-ready/SKILL.md
+index fe05097..c684311 100644
+--- a/skills/spec-ready/SKILL.md
++++ b/skills/spec-ready/SKILL.md
+@@ -84,7 +84,7 @@ explicitly agrees to continue unverified.
+ 
+ The next step is an implementation plan (`superpowers:writing-plans`). Offer adr-author for a
+ contested decision worth a record. Create tickets only when the person asks, through what they use:
+-the `use-linearis` skill (linearis), beads (`bd create`), or `gh issue create`.
++the `linearis` CLI, beads (`bd create`), or `gh issue create`.
+ 
+ ## Verifiers
+ 

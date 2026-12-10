@@ -51,7 +51,7 @@ critiques from one angle and does not stray into another's.
 
    This lens is a **verifier instance** — it runs the portable verifier contract
    ([`docs/verifier-contract.md`](https://github.com/kevin-burns/claude-skills/blob/main/docs/verifier-contract.md), Profile B) on
-   each CV claim, so it inherits the same discipline as the code fact-verifier:
+   each CV claim, so it inherits the same discipline as a code fact-checker:
    - **Source of record = the candidate's real history** (their confirmation, the
      supplied CV, employment record, public commits/repos, certs). Model memory is
      never a source — never invent a number, skill, employer, or title.

@@ -39,7 +39,7 @@ A running lookup is an **unsettled prerequisite, not a blocker on the round**. O
 downstream of it wait; ask the rest of the frontier now.
 
 Dispatching a sub-agent for these lookups is authorised **for this skill only**, and only for
-read-only environment facts whose answer is checkable. Pass `model: haiku` and low effort —
+read-only environment facts whose answer is checkable. Give it a small, fast model and low effort where your agent setup lets you choose —
 this is mechanical work. Never dispatch a sub-agent to decide, design, draft, review, or answer
 on the user's behalf: **the decisions are the user's**, and putting them to the user is the
 entire point.

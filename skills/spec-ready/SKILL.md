@@ -84,7 +84,7 @@ explicitly agrees to continue unverified.
 
 The next step is an implementation plan (`superpowers:writing-plans`). Offer adr-author for a
 contested decision worth a record. Create tickets only when the person asks, through what they use:
-the `use-linearis` skill (linearis), beads (`bd create`), or `gh issue create`.
+the `linearis` CLI, beads (`bd create`), or `gh issue create`.
 
 ## Verifiers
 

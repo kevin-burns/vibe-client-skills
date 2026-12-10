@@ -72,8 +72,8 @@ Spawn **one** subagent with **no context from this session** — not a fork. The
 that it has not seen the draft being written, has no investment in the argument, and cannot
 pattern-match on what you meant. Pass it the file path and nothing else about your intentions.
 
-Use `general-purpose` with an explicit `model` (this is a judge seat, so it runs at a capable
-tier and high effort — `sonnet` is the recorded default and produced both catches). Give it
+Start a generic subagent on a capable model (this is a judge seat, so it runs at a capable
+tier and high effort; a mid-tier model, Claude Sonnet, produced both recorded catches). Give it
 this brief:
 
 ```

@@ -81,7 +81,7 @@ Scripts are in this skill's `scripts/` directory; run them with `uv run` or `pyt
    `superpowers:writing-plans` just in time, when work on it starts: a slice that depends on another
    is planned after that one is built. Create tickets only when the person asks, in what they use:
    beads (`bd create`, with `bd dep add` for blockers), GitHub (`gh issue create`, blockers in the
-   body), or Linear (the `use-linearis` skill).
+   body), or Linear (the `linearis` CLI).
 
 ## What the checks are
 
