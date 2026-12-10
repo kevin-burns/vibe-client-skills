@@ -8,30 +8,30 @@ Line numbers refer to the **source** files.
 
 | skill | files copied | files skipped | ✅ mechanical | ⚠ judgement | ❌ unportable-as-is | 📄 scripts |
 |---|---|---|---|---|---|---|
-| adr-author | 7 | 16 | 4 | 2 | 0 | 2 |
-| azadvertizer | 3 | 6 | 4 | 5 | 0 | 1 |
-| business-plan | 6 | 2 | 0 | 2 | 0 | 1 |
-| clear-and-human | 12 | 5 | 7 | 1 | 0 | 3 |
+| adr-author | 7 | 16 | 4 | 0 | 0 | 2 |
+| azadvertizer | 3 | 6 | 4 | 2 | 0 | 1 |
+| business-plan | 6 | 2 | 0 | 0 | 0 | 1 |
+| clear-and-human | 12 | 5 | 7 | 0 | 0 | 3 |
 | convert-to-webp | 1 | 0 | 1 | 0 | 0 | 0 |
-| cv-and-human | 14 | 3 | 0 | 25 | 0 | 2 |
-| cv-cover-letter | 3 | 1 | 0 | 13 | 0 | 0 |
-| cv-evidence-base | 8 | 8 | 0 | 13 | 0 | 0 |
+| cv-and-human | 14 | 3 | 0 | 5 | 0 | 2 |
+| cv-cover-letter | 3 | 1 | 0 | 0 | 0 | 0 |
+| cv-evidence-base | 8 | 8 | 0 | 0 | 0 | 0 |
 | excalidraw-diagram | 49 | 1 | 0 | 0 | 0 | 4 |
 | frontier-rounds | 2 | 0 | 2 | 1 | 0 | 0 |
-| hook-and-human | 3 | 1 | 2 | 9 | 0 | 0 |
+| hook-and-human | 3 | 1 | 2 | 0 | 0 | 0 |
 | markdown-converter | 2 | 1 | 1 | 0 | 0 | 0 |
-| nano-banana-pro-json | 6 | 1 | 25 | 4 | 0 | 1 |
+| nano-banana-pro-json | 6 | 1 | 25 | 0 | 0 | 1 |
 | pg-capacity | 5 | 1 | 5 | 0 | 0 | 1 |
-| readability | 4 | 2 | 2 | 14 | 0 | 1 |
+| readability | 4 | 2 | 2 | 7 | 0 | 1 |
 | report-builder | 4 | 4 | 3 | 4 | 0 | 1 |
-| social-image-prep | 1 | 0 | 1 | 1 | 0 | 0 |
-| source-snapshot | 3 | 2 | 4 | 9 | 0 | 1 |
-| spec-ready | 11 | 16 | 2 | 5 | 0 | 6 |
-| spec-to-tickets | 9 | 28 | 1 | 6 | 0 | 3 |
-| terraform-registry | 3 | 8 | 3 | 5 | 0 | 1 |
-| terragrunt-skill | 39 | 37 | 6 | 14 | 0 | 6 |
-| tofu-registry | 6 | 1 | 4 | 2 | 0 | 3 |
-| travel-planning | 2 | 1 | 0 | 3 | 0 | 0 |
+| social-image-prep | 1 | 0 | 1 | 0 | 0 | 0 |
+| source-snapshot | 3 | 2 | 4 | 6 | 0 | 1 |
+| spec-ready | 11 | 16 | 2 | 4 | 0 | 6 |
+| spec-to-tickets | 9 | 28 | 1 | 2 | 0 | 3 |
+| terraform-registry | 3 | 8 | 3 | 1 | 0 | 1 |
+| terragrunt-skill | 39 | 37 | 6 | 6 | 0 | 6 |
+| tofu-registry | 6 | 1 | 4 | 0 | 0 | 3 |
+| travel-planning | 2 | 1 | 0 | 0 | 0 | 0 |
 | ux-audit | 2 | 4 | 1 | 0 | 0 | 0 |
 
 ## adr-author
@@ -43,8 +43,7 @@ Line numbers refer to the **source** files.
 - `SKILL.md` L99: path: $HOME/.agents/skills/adr-author -> ~/.vibe/plugins/vibe-skills/skills/adr-author
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L22: frontier-rounds: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L157: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -65,11 +64,8 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 - `SKILL.md` L137: path: $HOME/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L57: terragrunt-skill: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L58: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
-- `SKILL.md` L216: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L285: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
-- `SKILL.md` L285: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -86,8 +82,7 @@ Files skipped: `evals/eval.json`, `evals/fixtures/polPolsetRole.json`, `evals/fi
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L30: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L149: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -110,7 +105,7 @@ Files skipped: `evals/evals.json`, `tests/test_financials.py`
 - `SKILL.md` L125: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
 
 **⚠ Needs agent judgement (Phase 2)**
-- `references/channels.md` L42: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -146,31 +141,11 @@ Files skipped: (none)
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L79: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L79: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L90: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L91: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L67: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L181: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L193: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L203: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L308: Haiku: Claude model name; drop or genericise for Vibe
-- `references/deslop-cv.md` L9: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L19: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L23: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L23: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L25: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L96: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L116: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/deslop-cv.md` L118: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/linkedin-profile.md` L375: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/linkedin-profile.md` L376: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/measured-scorer.md` L62: markdown-converter: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/measured-scorer.md` L87: Haiku: Claude model name; drop or genericise for Vibe
 - `references/measured-scorer.md` L100: haiku: Claude model name; drop or genericise for Vibe
 - `references/red-team.md` L54: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
 - `references/red-team.md` L116: Haiku: Claude model name; drop or genericise for Vibe
-- `references/worked-example.md` L52: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -188,19 +163,7 @@ Files skipped: `evals/evals.json`, `tests/test_li_profile_check.py`, `tests/test
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L75: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L85: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L86: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L99: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L110: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L119: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L122: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L15: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L119: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L140: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L162: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L173: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L179: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -217,19 +180,7 @@ Files skipped: `evals/grade.py`
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L60: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L70: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L77: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L89: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L90: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L90: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L92: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L97: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L131: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L133: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L136: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L136: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L299: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -285,15 +236,7 @@ Files skipped: (none)
 - `SKILL.md` L5: frontmatter: allowed-tools (Read, Write, Edit, Grep, Glob, AskUserQuestion) dropped; Claude tool names, and Vibe does not enforce the key
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L11: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L13: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L25: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L35: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L37: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L68: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L70: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L74: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/channels-marketing.md` L28: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -351,10 +294,7 @@ Files skipped: `evals/evals.json`
 - `references/product-marketing.md` L72: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L103: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L118: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/infographics-diagrams.md` L16: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/infographics-diagrams.md` L85: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -393,20 +333,13 @@ Files skipped: `tests/test_pg_capacity.py`
 - `SKILL.md` L41: path: $HOME/.claude/skills/readability -> ~/.vibe/plugins/vibe-skills/skills/readability
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L28: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L22: check.sh: host repo pipeline script; port it too or drop the reference
 - `SKILL.md` L75: general-purpose: Claude agent type; Vibe Code spawns a generic subagent or a custom one
 - `SKILL.md` L76: sonnet: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L99: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L140: check.sh: host repo pipeline script; port it too or drop the reference
-- `SKILL.md` L141: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L143: ghost-publish: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L146: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L156: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/evidence.md` L89: sonnet: Claude model name; drop or genericise for Vibe
 - `references/evidence.md` L95: check.sh: host repo pipeline script; port it too or drop the reference
-- `references/evidence.md` L96: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/evidence.md` L126: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -445,7 +378,7 @@ Files skipped: `evals/evals.json`, `evals/fixtures/spend.json`, `evals/fixtures/
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L86: nano-banana-pro-json: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -466,13 +399,10 @@ Files skipped: (none)
 
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L10: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
-- `README.md` L33: markdown-converter: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L82: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L13: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
 - `SKILL.md` L20: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
 - `SKILL.md` L20: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `SKILL.md` L20: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L42: markdown-converter: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L141: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -493,7 +423,6 @@ Files skipped: `evals/eval.json`, `evals/grade.py`
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L9: Haiku: Claude model name; drop or genericise for Vibe
 - `README.md` L64: Opus: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L85: adr-author: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L87: use-linearis: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L93: Haiku: Claude model name; drop or genericise for Vibe
 
@@ -517,12 +446,8 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L17: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L43: Opus: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L31: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L84: use-linearis: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/rules.md` L46: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/tickets-format.md` L28: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -543,10 +468,6 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 - `SKILL.md` L41: path: $HOME/.agents/skills/terraform-registry -> ~/.vibe/plugins/vibe-skills/skills/terraform-registry
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L96: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L154: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L172: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L212: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L214: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -571,18 +492,10 @@ Files skipped: `evals/eval.json`, `evals/fixtures/cache/v1_modules_Azure_avm-res
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L165: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `README.md` L165: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L172: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L174: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `README.md` L174: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L386: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/advanced-examples.md` L289: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/advanced-examples.md` L342: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/advanced-examples.md` L390: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/best-practices.md` L155: dev-fleet: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/best-practices.md` L960: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/error-patterns.md` L379: check.sh: host repo pipeline script; port it too or drop the reference
-- `references/error-patterns.md` L2050: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/hcl-blocks.md` L1090: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -607,8 +520,7 @@ Files skipped: `evals/.gitignore`, `evals/README.md`, `evals/RESULTS.md`, `evals
 - `SKILL.md` L26: path: $HOME/.agents/skills/tofu-registry -> ~/.vibe/plugins/vibe-skills/skills/tofu-registry
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L104: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L188: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -627,9 +539,7 @@ Files skipped: `tests/test_tofu_registry.py`
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L14: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L27: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L263: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -658,4 +568,4 @@ Files copied: `README.md`, `SKILL.md`
 Files skipped: `evals/evals.json`, `evals/fixtures/page-card.html`, `evals/fixtures/page-with-faults.html`, `evals/grade.py`
 
 
-**--strict FAILED**: 138 judgement item(s), 0 unportable item(s) remain.
+**--strict FAILED**: 38 judgement item(s), 0 unportable item(s) remain.

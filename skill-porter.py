@@ -684,7 +684,11 @@ def main() -> int:
     seen: set = set()
     names = [n for n in names if not (n in seen or seen.add(n))]
 
-    siblings = {d.name for d in repo.iterdir() if (d / "SKILL.md").is_file()}
+    # Only skills that are NOT ported count as sibling references to flag: a
+    # ported sibling ships in the same plugin, so a reference to it resolves.
+    ported = {rec["source"] for rec in load_sources(dest).values()} | set(names)
+    siblings = {d.name for d in repo.iterdir()
+                if (d / "SKILL.md").is_file() and d.name not in ported}
 
     if not a.dry_run:
         dest.mkdir(parents=True, exist_ok=True)
