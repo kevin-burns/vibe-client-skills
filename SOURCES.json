@@ -1,9 +1,63 @@
 {
+  "adr-author": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "adr-author",
+    "tree": "ed24608de375b63728ccf280482bff92cbbb2052"
+  },
+  "azadvertizer": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "azadvertizer",
+    "tree": "802887a30226854af6183400cae0c50271b03c2d"
+  },
+  "business-plan": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "business-plan",
+    "tree": "54fee25d2f5c8408bec376eed0238e3181d353d0"
+  },
+  "clear-and-human": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "clear-and-human",
+    "tree": "73ef243a0d55cc9ad23464cc73c66d0c1efc31df"
+  },
   "convert-to-webp": {
     "commit": "db04452",
     "dirty": false,
     "source": "convert-to-webp",
     "tree": "ff9cf7ab6364e72662edee1012719b820553635c"
+  },
+  "cv-and-human": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "cv-and-human",
+    "tree": "d7edadfecf4aabec130e3e10634b265ee3b2fb21"
+  },
+  "cv-cover-letter": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "cv-cover-letter",
+    "tree": "0f676ffead238cf47b73e208f7cb9722c20c4f04"
+  },
+  "cv-evidence-base": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "cv-evidence-base",
+    "tree": "3cc3377a1c49a1b0e6b23f4d5bd09c026d43a6ed"
+  },
+  "excalidraw-diagram": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "excalidraw-diagram",
+    "tree": "695999deb1b6ce914aa5feaaa356b410fe182489"
+  },
+  "frontier-rounds": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "frontier-rounds",
+    "tree": "c83154b6e86658674c88cdecdffb4d515f061263"
   },
   "hook-and-human": {
     "commit": "db04452",
@@ -17,6 +71,18 @@
     "source": "markdown-converter",
     "tree": "339fa62ae77f0aad8870930958579a5b96ece19a"
   },
+  "nano-banana-pro-json": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "nano-banana-pro-json",
+    "tree": "e9c20b81cdce04fe4f61c151bb2ce4f6ce0d531b"
+  },
+  "pg-capacity": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "pg-capacity",
+    "tree": "4253c23d9883f10ce29737aa185f950ff73aed8e"
+  },
   "readability-vibe": {
     "commit": "db04452",
     "dirty": false,
@@ -28,5 +94,59 @@
     "dirty": false,
     "source": "report-builder",
     "tree": "95d92c0523e8ad0db30e4d186008a9e00e7996d4"
+  },
+  "social-image-prep": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "social-image-prep",
+    "tree": "5fb5c830836f0753f32de9b6f33c28b12dd34005"
+  },
+  "source-snapshot": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "source-snapshot",
+    "tree": "84ff32bcccac4b09c314015372f8c3cbbabb3eb0"
+  },
+  "spec-ready": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "spec-ready",
+    "tree": "e4fbfab51625f616321dbdce4034f7c6ee121586"
+  },
+  "spec-to-tickets": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "spec-to-tickets",
+    "tree": "6a36b0ac51420384fd2d2b69411bf7461689e2b5"
+  },
+  "terraform-registry": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "terraform-registry",
+    "tree": "f58beb9d81463b79d20268a0e6b3cecb04013d71"
+  },
+  "terragrunt-skill": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "terragrunt-skill",
+    "tree": "2898ff1e22473e82f3933ae5a7499d6c9b891876"
+  },
+  "tofu-registry": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "tofu-registry",
+    "tree": "084a46c6add274f6ac3e8be7c7720f5356da054c"
+  },
+  "travel-planning": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "travel-planning",
+    "tree": "8ddfa8162f939f741f8055db4a25926d3f740534"
+  },
+  "ux-audit": {
+    "commit": "e277f12",
+    "dirty": false,
+    "source": "ux-audit",
+    "tree": "5ce5dc32506fa756f65cc0fb315824ede6aa7113"
   }
 }

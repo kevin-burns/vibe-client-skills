@@ -346,9 +346,18 @@ def script_contract_note(content: str) -> str:
 # --- per-skill pipeline -------------------------------------------------------
 
 def select_files(skill_dir: Path) -> tuple[list[Path], list[Path]]:
+    """Files git tracks in the source skill, minus the excluded ones.
+
+    Only tracked files: a working tree also holds .venv/, gitignored vendor
+    bundles and caches, which are not part of the skill (a first run of this
+    batch copied 190 MB of them).
+    """
+    listed = subprocess.run(["git", "-C", str(skill_dir), "ls-files", "-z", "."],
+                            check=True, capture_output=True, text=True).stdout
     keep, skip = [], []
-    for p in sorted(skill_dir.rglob("*")):
-        if not p.is_file():
+    for rel in sorted(r for r in listed.split("\0") if r):
+        p = skill_dir / rel
+        if not p.is_file():  # tracked but deleted in the working tree
             continue
         parts = p.relative_to(skill_dir).parts
         if any(seg in EXCLUDE_DIRS for seg in parts[:-1]) \
@@ -403,7 +412,15 @@ def process_skill(repo: Path, dest: Path, src_name: str, siblings: set,
     out_dir = dest / "skills" / sr.name
     for p in keep:
         rel = str(p.relative_to(skill_dir))
-        content = p.read_text(encoding="utf-8", errors="surrogateescape")
+        raw = p.read_bytes()
+        try:
+            content = raw.decode("utf-8")
+        except UnicodeDecodeError:  # binary (images, fonts): copy the bytes untouched
+            if not dry_run:
+                target = out_dir / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+            continue
         if rel == "SKILL.md" or p.suffix == ".md":
             if rel == "SKILL.md":
                 new_blocks, _, _2 = parse_frontmatter(content)
