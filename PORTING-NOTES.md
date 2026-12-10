@@ -1,5 +1,9 @@
 # Porting notes — Phase 2 resolutions
 
+> **Superseded for Vibe Code (2026-12-10).** These resolutions were made for the Vibe
+> Work sandbox. The five pilot skills were re-ported for Code from source; the files
+> described here are in git history at `757e298`. Kept for a future `--target work`.
+
 Every ⚠ and ❌ item from [`report.md`](./report.md) (the porter's Phase-1
 output) and how it was resolved in the staged files. Ground truth used for the
 sandbox claims: the Vibe execution environment ships Python 3.12 (stdlib only)

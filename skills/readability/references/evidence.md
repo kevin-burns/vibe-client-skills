@@ -86,15 +86,13 @@ by everything mechanical:
   produced 34 findings and **zero true positives** on a cleaned draft. A second reader found a
   contradiction all three linters missed.
 
-- **2026-09-01, the CI-gates draft.** A capable model reading cold, as a fresh second
-  reader, found a **contradiction
+- **2026-09-01, the CI-gates draft.** A sonnet subagent reading cold found a **contradiction
   four paragraphs wide**: the post said the German edition "sidesteps the whole thing" while
   the gate section described a German tripwire for that same problem. Confirmed against
   `verify_ats.py`. It also found the thesis restated five times, two of them near-verbatim
   seven lines apart.
 
-- **2026-09-02, the same draft, on this skill's first run.** By then it had passed the repo's
-  structural checks,
+- **2026-09-02, the same draft, on this skill's first run.** By then it had passed `check.sh`,
   a full `clear-and-human` register pass **and the 2026-09-01 reader above**. A fresh reader
   still found four more things:
   - A **contradiction**: line 46 dismisses "avoid hyphens" as unenforceable and "mostly wrong

@@ -3,7 +3,7 @@
 Data in, **one self-contained HTML file** out — rendered by a Jinja2 template, openable by
 double-clicking, no server.
 
-Part of `vibe-skills`, the Vibe port of the MIT-licensed `claude-skills` repo.
+Part of [claude-skills](../README.md).
 
 ## What it does
 
@@ -77,20 +77,15 @@ identical years from now. State which you chose in the provenance footer.
 
 ## Requirements
 
-None, strictly: **jinja2** is preferred and used when importable (`pip install jinja2`
-wherever installs are allowed; `uv run` provisions it from the PEP 723 header); without
-it, `render.py` falls back to a built-in stdlib engine with the same
-autoescape-on/StrictUndefined contract, covering the template subset this skill uses —
-that fallback is what runs inside the Vibe sandbox, which forbids package installs.
-The stderr line names the engine. Run it by its path from the repo root; a
-relative `report-builder/scripts/render.py` will not resolve from another directory.
+`uv` is **required**, not optional — `render.py` has PEP 723 inline dependencies (jinja2),
+so a bare `python` will fail on the missing package. Run it by **absolute path**; a
+relative `report-builder/scripts/render.py` will not resolve from another repo.
 [`SKILL.md`](./SKILL.md) has the `rbuild` function recipe and explains why it is a function
 rather than a variable.
 
 ## A note on `evals/`
 
-`evals/` is not shipped in the Vibe port (the porter skips `evals/` and fixtures/ by
-default). Upstream, in `claude-skills`, `evals/grade.py` scores generated skill-creator
-eval runs, reading a `report-builder-workspace/iteration-N/` directory that is gitignored;
-it is skipped in CI by an explicit marker for exactly that reason. It does not verify the
-skill.
+`evals/grade.py` here is **not** an offline behavioural eval — it scores generated
+skill-creator eval runs, reading a `report-builder-workspace/iteration-N/` directory that
+is gitignored. It is skipped in CI by an explicit marker for exactly that reason. Don't
+expect `uv run evals/grade.py` to verify the skill.

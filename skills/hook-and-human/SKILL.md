@@ -2,6 +2,9 @@
 name: hook-and-human
 description: >-
   Write, punch up or review marketing copy that stops the scroll and converts while still sounding human: LinkedIn, X and Bluesky posts, cold or marketing emails, ads, landing pages, headlines, hooks, CTAs, YouTube titles and thumbnails. Uses persuasion patterns on purpose; never fabricates specifics. Neutral docs or explainers are clear-and-human; a LinkedIn profile (headline, About, bullets) is cv-and-human.
+license: MIT
+allowed-tools: Read, Write, Edit, Grep, Glob, AskUserQuestion
+
 ---
 # Hook and Human
 

@@ -5,8 +5,7 @@ when you need something the CLI doesn't expose: LLM-generated image
 descriptions, converting in-memory byte streams, or Azure Content Understanding
 custom analyzers.
 
-Install with the extras you need (wherever pip installs are allowed), e.g.
-`pip install 'markitdown[all]'`.
+Install with the extras you need, e.g. `uv pip install 'markitdown[all]'`.
 
 ## Basic conversion
 

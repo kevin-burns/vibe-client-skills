@@ -20,7 +20,8 @@ Vibe has two products, and they load skills differently:
   Link or copy this directory to `~/.vibe/plugins/vibe-skills/`, start a new session (or
   run `/reload-plugins`), and check `/plugins` and `/skills`. Vibe rejects any file or
   symlink inside a plugin that resolves outside it, so link the whole directory, not the
-  skills inside it.
+  skills inside it. This reaches local sessions only: Code's remote sessions run in a
+  cloud sandbox against a GitHub repo and do not see `~/.vibe/plugins`.
 - **Vibe Work** (the assistant) does not read local folders. Its skills live in the
   account's own registry: create one under Context > Skills > New skill, or ask the
   assistant to create it, and paste in a skill's `SKILL.md`. It is invoked with `/` or
@@ -52,7 +53,10 @@ Per skill it applies only mechanical translations, then reports. Two hard rules:
 Homebrew and macOS tools, since Code runs on the local machine, and rewrites skill paths
 to `~/.vibe/plugins/vibe-skills/skills/<name>`. `--target work` applies the Vibe Work
 sandbox rules below (stdlib `python3`, no uv or Homebrew). The five pilot skills were
-ported for Work and still carry those rewrites.
+first ported for Work (`report-pilot-work.md`, `PORTING-NOTES.md`) and re-ported for Code
+on 2026-12-10 (`report-pilot-code.md`); their Work hand fixes, including the stdlib
+render engine in report-builder, are in git history at `757e298`. Renames for Le Chat
+collisions apply only to `--target work`, so `readability` keeps its name.
 
 Three guards, added 2026-12-10:
 
@@ -70,7 +74,7 @@ What the pipeline does per skill:
   [`NOTICE.md`](./NOTICE.md)) and `allowed-tools`, which Vibe reads but does not enforce;
   Claude tool names in it are flagged for mapping. Renames
   names that collide with Vibe built-ins (blocklist at the top of the script,
-  e.g. `readability` → `readability-vibe`).
+  e.g. `readability` → `readability-vibe`; `--target work` only).
 - **Asset copy**: `SKILL.md` plus `scripts/`, `references/`, `assets/`,
   READMEs. Skips `evals/`, `fixtures/`, `tests/`, `.pytest_cache/`,
   `*workspace*` by default.
@@ -88,7 +92,7 @@ What the pipeline does per skill:
 
 ## Status
 
-Pilot batch (all exercises of the three problem classes):
+Pilot batch, as first ported for Vibe Work (superseded for Code; see above):
 
 | skill | portability notes |
 |---|---|

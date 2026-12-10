@@ -20,7 +20,7 @@ repository. Per-skill licenses recorded from their source frontmatter:
 | `markdown-converter` | MIT |
 | `nano-banana-pro-json` | MIT |
 | `pg-capacity` | MIT |
-| `readability-vibe` | MIT (repo-level) |
+| `readability` | MIT (repo-level) |
 | `report-builder` | MIT |
 | `skill` | license |
 | `social-image-prep` | MIT |

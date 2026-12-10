@@ -2,6 +2,8 @@
 name: report-builder
 description: >-
   Build a self-contained single-page HTML report or dashboard from data with Python, Jinja2, Bootstrap 5 and Chart.js or Plotly. Use whenever the task is an HTML report, dashboard, metrics or status page, or "visualize this" for a CSV, DataFrame or JSON. Covers safe Jinja2 autoescaping, passing data to JS with tojson, choosing Chart.js or Plotly, and shipping one portable file.
+license: MIT
+
 ---
 # Report Builder
 
@@ -24,24 +26,18 @@ Separate **prep** (project-specific, may use pandas) from **render** (generic, r
 `scripts/render.py` is the generic half — point it at a template and a JSON context file
 and it emits HTML. Don't rewrite it per project.
 
-Run `render.py` by its **path from this repo's root** (`vibe-skills/report-builder/scripts/render.py`);
-a relative `report-builder/scripts/render.py` won't resolve from another directory. It
-prefers **jinja2** (`uv run`, or any pip-installed environment) and falls back to a
-**built-in stdlib engine** when jinja2 is missing — same CLI, same autoescape-on /
-StrictUndefined contract, covering the subset this skill's templates use: `{{ expr }}`
-with attribute access, `| tojson` / `| default()` / `| safe` / `| length` / `| upper` /
-`| lower` / `| join()`, `{% if %}/{% elif %}/{% else %}`, `{% for %}`, `{# #}`,
-`is [not] defined`, inline `x if c else y`. The fallback is what makes it run inside
-the Vibe sandbox, where package installs are forbidden; it refuses clearly on anything
-outside the subset. The stderr line names the engine used (`engine: jinja2` or
-`engine: stdlib`) — record it in the provenance footer. Define an `rbuild` function
-per block (a function passes arguments correctly under bash and zsh, where a plain
-`$VAR` doesn't word-split; re-declare it per block since shell state doesn't persist
-between tool calls):
+Run `render.py` by its **absolute path** — it lives in this skill's base directory (announced
+when the skill loads, usually `~/.vibe/plugins/vibe-skills/skills/report-builder`); a relative
+`report-builder/scripts/render.py` won't resolve from another repo. It has PEP 723 inline deps
+(jinja2), so it **must** run under `uv` — never bare `python`. Define an `rbuild` function per
+block (a function passes arguments correctly under bash and zsh, where a plain `$VAR` doesn't
+word-split; re-declare it per block since shell state doesn't persist between tool calls):
 
 ```bash
-# jinja2 if importable; built-in stdlib engine otherwise
-rbuild() { python3 "vibe-skills/report-builder/scripts/render.py" "$@"; }
+# uv is required here (jinja2); resolve it even when it's not on a bare PATH (non-interactive
+# shells often drop ~/.local/bin or the Homebrew bin -> `uv: command not found`):
+UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
+rbuild() { "$UV" run "~/.vibe/plugins/vibe-skills/skills/report-builder/scripts/render.py" "$@"; }
 
 rbuild --template my_report.html.j2 \
   --data context.json \
@@ -112,18 +108,22 @@ Lean on the grid and components instead of hand-rolling CSS:
 ## Fact-discipline (library versions & APIs)
 
 Don't assert a current Bootstrap/Chart.js/Plotly version or a chart-config field from
-memory — these drift. Confirm the version and the option name before pinning: check the
-library's own docs page and its CDN release listing, and prefer the version string you can
-point at over one you recall. If you can't verify, leave the version as a clearly-marked
-placeholder rather than inventing a number. (When a version gates the build, verify it
-twice: docs page and release notes.)
+memory — these drift. Confirm the version and the option name before pinning:
+
+```bash
+# resolve then fetch — see the c7search skill (avoid `ask`)
+LIB=$(c7search resolve --library-name "chart.js" "bar chart options" --json --limit 1 | jq -r '.[0].id')
+c7search docs "$LIB" --topic "bar chart options" --tokens 3000
+```
+
+Or check the official docs/CDN. If you can't verify, leave the version as a clearly-marked
+placeholder rather than inventing a number. (Defer to the `fact-verifier` agent when a
+version gates the build.)
 
 ## Files in this skill
 
 - `scripts/render.py` — generic Jinja2 renderer (autoescape + StrictUndefined; PEP 723
-  inline deps for `uv` on your machine; falls back to a built-in stdlib engine when
-  jinja2 is missing, so it also runs in install-forbidding sandboxes). Reuse it;
-  don't reinvent it.
+  inline deps; `uv run`-ready). Reuse it; don't reinvent it.
 - `assets/report-template.html.j2` — starter: Bootstrap 5 frame, KPI cards, a Chart.js
   example wired through `| tojson`, a data table, and a provenance footer. Copy and adapt.
 

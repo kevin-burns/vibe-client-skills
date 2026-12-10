@@ -1,5 +1,5 @@
 ---
-name: readability-vibe
+name: readability
 description: >-
   Find where a reader falls off a draft: weak paragraph junctions, back-references with no antecedent, terms used before they are explained, plus a fresh second reader for contradictions. Use when asked whether something is readable, clear, hard to follow or "does this flow", for a readability check or Flesch score (reports locations, never a grade level), or as the last pass before publishing a post, README or runbook. AI texture and voice are clear-and-human.
 
@@ -19,8 +19,8 @@ missed it, because none of them read for meaning. That is why this skill is a sc
 reader, and why the reader is not optional.
 
 **Run the reader again after a revision, rather than treating the last pass as a clearance.**
-On 2026-09-02 a second reader on that same draft — by then through the repo's structural
-checks, a full register pass and the earlier reader — found four more things, including a contradiction and a numeric
+On 2026-09-02 a second reader on that same draft — by then through `check.sh`, a full register
+pass and the earlier reader — found four more things, including a contradiction and a numeric
 ambiguity in the one footnote whose job was to make the evidence believable. Findings do not
 converge on a fixed list. One reader is a sample, not an audit.
 
@@ -37,15 +37,15 @@ The script is cheap and narrows where the reader should look. Run it first.
 ### 1. Locate the gaps
 
 ```bash
-# run from the vibe-skills repo root (or pass the script's absolute path)
-cohesion() { python3 "vibe-skills/readability-vibe/scripts/cohesion_report.py" "$@"; }
+UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
+cohesion() { "$UV" run "~/.vibe/plugins/vibe-skills/skills/readability/scripts/cohesion_report.py" "$@"; }
 
 cohesion draft.md
-cohesion draft.md --terms known-terms.txt   # audience vocabulary
-cohesion draft.md --json                    # for a gate
+cohesion draft.md --terms ~/.config/readability/known-terms.txt   # audience vocabulary
+cohesion draft.md --json                                          # for a gate
 ```
 
-Stdlib only: a plain `python3` runs it, no install step, in any environment.
+Stdlib only, so `python3 <path>` works if `uv` will not resolve.
 
 **Read the output as a shortlist, not a verdict.** It ranks junctions by content-word overlap
 and stops there — there is no threshold anywhere in it, because no published cut-off exists for
@@ -68,14 +68,13 @@ short paragraphs earns false confidence fast.
 
 **This is the part with a track record. Do not skip it to save a few minutes.**
 
-Dispatch **one** fresh reader in a **new conversation** with **no context from this one** —
-not this chat continuing. The whole value is that it has not seen the draft being written, has
-no investment in the argument, and cannot pattern-match on what you meant. In Vibe: open a
-new chat, hand it the draft, give it nothing else about your intentions. Pass it the file and
-nothing else — anywhere a capable assistant is available cold.
+Spawn **one** subagent with **no context from this session** — not a fork. The whole value is
+that it has not seen the draft being written, has no investment in the argument, and cannot
+pattern-match on what you meant. Pass it the file path and nothing else about your intentions.
 
-A new conversation with a strong model is enough (this is a judge seat; the recorded catches
-were made by a capable model reading cold, at high effort). Give it this brief:
+Use `general-purpose` with an explicit `model` (this is a judge seat, so it runs at a capable
+tier and high effort — `sonnet` is the recorded default and produced both catches). Give it
+this brief:
 
 ```
 Read <path> end to end as a first-time reader who knows the domain but has not seen
@@ -130,18 +129,18 @@ The cadence this was built for is one post per day, sometimes one per two days, 
 constraint is the author's attention rather than compute.
 
 - The script runs in well under a second. There is no reason not to run it on every draft.
-- The second reader is one fresh conversation, a couple of minutes, and it is where the real
-  findings come from. **It is the step to protect when time is short**, not the one to drop.
+- The second reader is one subagent, a couple of minutes, and it is where the real findings
+  come from. **It is the step to protect when time is short**, not the one to drop.
 - What does not scale is a report someone has to interpret. That is why the output names lines
   and refuses to produce a number that would need explaining.
 
 Where this sits in the existing pipeline for a blog post:
 
 ```
-draft  →  structural checks  markdown structure, spelling        mechanical
-       →  clear-and-human    AI texture, voice, register         measured
-       →  readability-vibe   cohesion + a fresh reader            THIS SKILL
-       →  ghost-publish      upload, then verify what arrived     mechanical
+draft  →  check.sh          markdown structure, spelling          mechanical
+       →  clear-and-human   AI texture, voice, register           measured
+       →  readability       cohesion + a fresh reader             THIS SKILL
+       →  ghost-publish     upload, then verify what arrived      mechanical
 ```
 
 Run this one **after** `clear-and-human`, not before. A rewrite moves paragraphs, and cohesion

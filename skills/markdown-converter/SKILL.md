@@ -2,33 +2,29 @@
 name: markdown-converter
 description: >-
   Convert a file or URL you already have to Markdown with markitdown, once: PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, XML, images (EXIF and OCR), audio (transcription), ZIP, EPub, Outlook .msg and YouTube URLs. To fetch a source and keep it as a pinned, re-readable snapshot, use source-snapshot.
+license: MIT
+
 ---
 # Markdown Converter
 
-Convert files to Markdown with markitdown, one command per file — or, inside Vibe,
-with its native file reading for the formats it already covers.
+Convert files to Markdown using `uvx markitdown` — no manual install required.
 
 ## Choosing the invocation (read this first)
 
-**Inside the Vibe sandbox, package installs are forbidden**, so markitdown is usually
-not an option there. Use Vibe's built-in file reading for what it covers — it extracts
-PDF, Word, PowerPoint and Excel content as text directly — and say so when a format
-needs markitdown rather than silently failing.
-
-**Wherever `pip install` is allowed** (your machine, CI), markitdown ships format
-support as **optional extras**. A bare `markitdown` install only handles HTML, plain
-text, CSV, JSON, and XML. PDF, Office files, audio, YouTube, and Outlook each need an
-extra, so install the extras you use — otherwise the run fails with a
-missing-dependency error.
+markitdown ships format support as **optional extras**. A bare `markitdown`
+install only handles HTML, plain text, CSV, JSON, and XML. PDF, Office files,
+audio, YouTube, and Outlook each need an extra, so you must request them in the
+`uvx` call — otherwise the run fails with a missing-dependency error.
 
 ```bash
 # All formats, simplest — use this unless you have a reason not to:
-pip install 'markitdown[all]'
-markitdown input.pdf
+uvx 'markitdown[all]' input.pdf
 
-# Lighter: install only the extra you need (faster install, smaller footprint):
-pip install 'markitdown[pdf]'
-markitdown input.pdf -o output.md
+# Lighter: pull only the extra you need (faster first run, smaller cache).
+# With a single extra the command name no longer matches the package spec,
+# so name it explicitly with --from:
+uvx --from 'markitdown[pdf]'  markitdown input.pdf
+uvx --from 'markitdown[docx]' markitdown report.docx -o report.md
 ```
 
 Available extras: `pptx`, `docx`, `xlsx`, `xls`, `pdf`, `outlook`,
@@ -39,14 +35,14 @@ Available extras: `pptx`, `docx`, `xlsx`, `xls`, `pdf`, `outlook`,
 
 ```bash
 # To stdout
-markitdown input.pdf
+uvx 'markitdown[all]' input.pdf
 
 # To a file
-markitdown input.pdf -o output.md
-markitdown input.docx > output.md
+uvx 'markitdown[all]' input.pdf -o output.md
+uvx 'markitdown[all]' input.docx > output.md
 
 # From stdin — give a type hint since there's no filename to sniff
-cat input.pdf | markitdown -x .pdf > output.md
+cat input.pdf | uvx 'markitdown[all]' -x .pdf > output.md
 ```
 
 ## Supported Formats
@@ -83,19 +79,19 @@ fully offline conversion.
 
 ```bash
 # Word document
-markitdown report.docx -o report.md
+uvx 'markitdown[all]' report.docx -o report.md
 
 # Excel spreadsheet
-markitdown data.xlsx > data.md
+uvx 'markitdown[all]' data.xlsx > data.md
 
 # PowerPoint presentation
-markitdown slides.pptx -o slides.md
+uvx 'markitdown[all]' slides.pptx -o slides.md
 
 # Keep embedded images (e.g. for downstream OCR) instead of truncating them
-markitdown brochure.pdf --keep-data-uris -o brochure.md
+uvx 'markitdown[all]' brochure.pdf --keep-data-uris -o brochure.md
 
 # Scanned/complex PDF via Azure Document Intelligence
-markitdown scan.pdf -d -e "https://your-resource.cognitiveservices.azure.com/"
+uvx 'markitdown[all]' scan.pdf -d -e "https://your-resource.cognitiveservices.azure.com/"
 ```
 
 ## Notes
@@ -103,7 +99,7 @@ markitdown scan.pdf -d -e "https://your-resource.cognitiveservices.azure.com/"
 - Output preserves document structure: headings, tables, lists, links.
 - First run resolves and caches dependencies; later runs are faster. `[all]`
   caches more than a single extra.
-- Requires Python 3.10+.
+- Requires Python 3.10+; `uvx` provisions a suitable interpreter automatically.
 - For scanned or layout-heavy PDFs where offline extraction is poor, use `-d`
   with Azure Document Intelligence.
 - Discover plugins by searching GitHub for the `#markitdown-plugin` topic.
@@ -116,4 +112,4 @@ Python API beyond what the CLI covers. See `references/python-api.md`.
 
 ## Provenance
 
-This skill is a thin wrapper around **[markitdown](https://github.com/microsoft/markitdown)** (© Microsoft, MIT licensed), installed once with `pip`. markitdown does the actual conversion; this skill documents the workflow and is not affiliated with Microsoft. The optional `-d` / `--use-cu` paths use Azure services, which require your own Azure resource and credentials.
+This skill is a thin wrapper around **[markitdown](https://github.com/microsoft/markitdown)** (© Microsoft, MIT licensed), invoked via `uvx`. markitdown does the actual conversion; this skill documents the workflow and is not affiliated with Microsoft. The optional `-d` / `--use-cu` paths use Azure services, which require your own Azure resource and credentials.

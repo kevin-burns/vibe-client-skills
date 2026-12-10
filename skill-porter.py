@@ -430,7 +430,7 @@ def process_skill(repo: Path, dest: Path, src_name: str, siblings: set,
         elif key not in KEEP_FRONTMATTER:
             sr.warn.append(Item("SKILL.md", ln,
                                 f"frontmatter: unknown key `{key}` kept; check Vibe import"))
-    if sr.name in BLOCKLIST:
+    if TARGET == "work" and sr.name in BLOCKLIST:
         rename_map[sr.name] = sr.name + RENAME_SUFFIX
         sr.name = rename_map[sr.name]
         sr.renamed = True
@@ -690,7 +690,7 @@ def main() -> int:
             fm_probe = (repo / name / "SKILL.md").read_text(encoding="utf-8")
             blocks = parse_frontmatter(fm_probe)[0]
             base = next((b[1].strip() for b in blocks if b[0] == "name"), name)
-            try_name = base + RENAME_SUFFIX if base in BLOCKLIST else base
+            try_name = base + RENAME_SUFFIX if (a.target == "work" and base in BLOCKLIST) else base
             existing = dest / "skills" / try_name
             if existing.exists() and not a.dry_run and not a.force:
                 print(f"skip: {existing} is already staged and may carry hand fixes; "

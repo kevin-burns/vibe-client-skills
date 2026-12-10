@@ -24,7 +24,7 @@
     "tree": "73ef243a0d55cc9ad23464cc73c66d0c1efc31df"
   },
   "convert-to-webp": {
-    "commit": "db04452",
+    "commit": "e277f12",
     "dirty": false,
     "source": "convert-to-webp",
     "tree": "ff9cf7ab6364e72662edee1012719b820553635c"
@@ -60,13 +60,13 @@
     "tree": "c83154b6e86658674c88cdecdffb4d515f061263"
   },
   "hook-and-human": {
-    "commit": "db04452",
+    "commit": "e277f12",
     "dirty": false,
     "source": "hook-and-human",
     "tree": "a23f000aea3e7aa2d08cfebaf31af54fef4a34a0"
   },
   "markdown-converter": {
-    "commit": "db04452",
+    "commit": "e277f12",
     "dirty": false,
     "source": "markdown-converter",
     "tree": "339fa62ae77f0aad8870930958579a5b96ece19a"
@@ -83,14 +83,14 @@
     "source": "pg-capacity",
     "tree": "4253c23d9883f10ce29737aa185f950ff73aed8e"
   },
-  "readability-vibe": {
-    "commit": "db04452",
+  "readability": {
+    "commit": "e277f12",
     "dirty": false,
     "source": "readability",
     "tree": "d45c254ccc5415aa301da84a1481ffc97bddfaa6"
   },
   "report-builder": {
-    "commit": "db04452",
+    "commit": "e277f12",
     "dirty": false,
     "source": "report-builder",
     "tree": "95d92c0523e8ad0db30e4d186008a9e00e7996d4"

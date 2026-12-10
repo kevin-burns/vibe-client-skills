@@ -1,6 +1,8 @@
 ---
 name: convert-to-webp
 description: Convert images (PNG, JPG, etc.) to WebP format. Use when saving screenshots or images for web projects, Hugo sites, or any context where WebP is preferred.
+license: MIT
+
 ---
 # Convert to WebP
 
@@ -17,15 +19,12 @@ Examples:
 
 ## Instructions
 
-First, check which converter this environment actually has (run once per session):
+First, check which tool is available (run once per session):
 
-1. **`cwebp`** -- best quality control. On macOS install via `brew install webp`; on Linux via your package manager.
+1. **`cwebp`** -- best quality control. Install via `brew install webp`
 2. **`sips`** -- built into macOS (Monterey+), no install needed. No quality flag for WebP output.
-3. **`ffmpeg`** -- present on many systems. Quality via `-quality`.
 
-If none of them is available, **say so and stop**: report that this environment cannot convert images (some sandboxed runtimes ship no image tools and forbid installs) rather than pretending to convert.
-
-Pick whichever is available. Prefer `cwebp` if it exists.
+Pick whichever is available. Prefer `cwebp` if both exist.
 
 For each input file:
 
@@ -36,14 +35,13 @@ For each input file:
 3. Convert:
    - **cwebp**: `cwebp -q <quality> <input> -o <output>` (default quality: 85)
    - **sips**: `sips -s format webp <input> --out <output>`
-   - **ffmpeg**: `ffmpeg -i <input> -quality <quality> <output>` (default quality: 85)
 4. Report the output path and file size
 
 ## Provenance
 
 This skill drives two interchangeable command-line tools and bundles neither:
 
-- **[`cwebp`](https://developers.google.com/speed/webp/docs/cwebp)** — part of Google's **libwebp** (© Google, [BSD-3-Clause](https://chromium.googlesource.com/webm/libwebp/+/refs/heads/main/COPYING)), installed separately via your platform's package manager (`brew install webp` on macOS).
+- **[`cwebp`](https://developers.google.com/speed/webp/docs/cwebp)** — part of Google's **libwebp** (© Google, [BSD-3-Clause](https://chromium.googlesource.com/webm/libwebp/+/refs/heads/main/COPYING)), installed separately via `brew install webp`.
 - **`sips`** — Apple's Scriptable Image Processing System, built into macOS.
 
 The skill documents the conversion workflow; it is not affiliated with or endorsed by Google or Apple. The MIT license covers this skill's content, not the wrapped tools.
