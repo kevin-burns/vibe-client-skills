@@ -1,6 +1,6 @@
 # Nano Banana Pro JSON
 
-> Part of [claude-skills](../README.md).
+> Part of [claude-skills](../../README.md).
 
 Advanced image generation skill for Claude Code using Google's Nano Banana models (Gemini image API). It defaults to Nano Banana 3 for everyday work; `--model pro` switches to Nano Banana Pro. Extends the original `nano-banana-pro` skill with structured JSON configuration, style presets, a logo/brand-identity recipe, photorealistic enhancement, and WebP output.
 

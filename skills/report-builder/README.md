@@ -3,7 +3,7 @@
 Data in, **one self-contained HTML file** out — rendered by a Jinja2 template, openable by
 double-clicking, no server.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 

@@ -3,7 +3,7 @@
 Get accurate, current Terraform module and provider facts from the JSON API of the
 registry. The tool does not scrape HTML and does not put whole pages into the context.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 
@@ -93,7 +93,7 @@ error.
 
 ## How it fits
 
-It is a **producer** for [`source-snapshot`](../source-snapshot): its cached payloads are
+It is a **producer** for [`source-snapshot`](https://github.com/kevin-burns/claude-skills/blob/main/source-snapshot): its cached payloads are
 snapshots. It is also a source that you can cite when you check facts about IaC. To make a
 fact stable, inspect a specific version (`.../aws/5.8.1`) and commit the cached payload.
 That snapshot is then a stable fact that you can quote.

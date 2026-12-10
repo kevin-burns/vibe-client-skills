@@ -3,7 +3,7 @@
 Look up OpenTofu modules and providers in the OpenTofu Registry through its documentation
 API. The tool does not scrape pages. The `tofu` CLI is optional.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 
@@ -101,7 +101,7 @@ When the block, the type or the Required flag is important, use `--schema`.
 - It does not write configuration. It does not apply changes. It runs `tofu` only with
   `--schema` (`init` and `providers schema`, in a temporary directory).
 - It does not read the Terraform Registry. For that registry, use
-  [`terraform-registry`](../terraform-registry), which uses a different API. Most modules and
+  [`terraform-registry`](https://github.com/kevin-burns/claude-skills/blob/main/terraform-registry), which uses a different API. Most modules and
   providers are in both registries, but not all.
 - In docs mode, it does not guess the type of a field when the doc does not give a type.
 - It does not open these items:

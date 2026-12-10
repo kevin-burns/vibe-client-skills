@@ -4,7 +4,7 @@ Deterministic, offline lookups over Azure **Policy**, **Initiative** and **RBAC 
 metadata — including the cross-references that exist nowhere else in one place — plus
 **Entra ID roles**, **API permissions** and **resource-type API versions**.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 

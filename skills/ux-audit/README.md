@@ -4,7 +4,7 @@ Audit a **rendered** web page against a fixed rubric — Nielsen's heuristics, W
 responsive behaviour, and the page's own goal — and return prioritised findings, each with
 a location and a concrete fix.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 

@@ -3,7 +3,7 @@
 Separate retrieval from consumption. Fetch an external source **once**, normalise it, and
 commit it as a pinned, provenance-stamped artifact that agents read instead of re-fetching.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 
@@ -30,7 +30,7 @@ exactly how upstream moved. That is the mechanism — it turns silent drift into
 | Content | Use | Why |
 |---|---|---|
 | Article, blog, prose | Defuddle → Readability → markitdown | Strips nav, ads and chrome; small and stable |
-| Reference docs, API pages, tables, specs | [`markdown-converter`](../markdown-converter) (markitdown) | Structure is the part you'll cite — don't flatten it |
+| Reference docs, API pages, tables, specs | [`markdown-converter`](https://github.com/kevin-burns/claude-skills/blob/main/markdown-converter) (markitdown) | Structure is the part you'll cite — don't flatten it |
 | APIs, registries, anything with a schema | Request JSON/YAML, store **as data** | A snapshot checked by key beats a page matched by string |
 
 markitdown *can* fetch a URL, but it does a faithful **full-page** conversion — nav,
@@ -79,7 +79,7 @@ by string. Inventing a `retrieved_at`.
 
 Snapshots are the highest-tier source for fact-checking: a committed
 `registry-snapshot.json` can be cited by key, deterministically and offline, instead of
-hitting the network and hoping. [`terraform-registry`](../terraform-registry) is a
+hitting the network and hoping. [`terraform-registry`](https://github.com/kevin-burns/claude-skills/blob/main/terraform-registry) is a
 concrete producer — its cached, provenance-stamped payloads *are* snapshots.
 
 Resilience is covered by `evals/` — the no-markitdown / no-defuddle matrix. Run

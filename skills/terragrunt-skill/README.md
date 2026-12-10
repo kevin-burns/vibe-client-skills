@@ -5,7 +5,7 @@
 Generate, validate, review and debug Terragrunt **1.x** configurations across AWS, Azure
 and GCP — from a reference set that states which Terragrunt release it tracks.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 

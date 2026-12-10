@@ -1,6 +1,6 @@
 # cv-and-human
 
-> Tailor a CV/resume — or a LinkedIn profile — to clear automated screening while staying truthful and in your own voice: ATS keyword/JD matching, LLM-rubric scorers, and LinkedIn Recruiter search. Part of [claude-skills](../README.md).
+> Tailor a CV/resume — or a LinkedIn profile — to clear automated screening while staying truthful and in your own voice: ATS keyword/JD matching, LLM-rubric scorers, and LinkedIn Recruiter search. Part of [claude-skills](../../README.md).
 
 ## What it does
 

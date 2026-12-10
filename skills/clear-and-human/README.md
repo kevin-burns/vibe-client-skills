@@ -3,7 +3,7 @@
 > Construct, review, score and rewrite prose so it reads like a person wrote it — with three
 > standard-library scripts that measure register, check that a rewrite invented nothing, and
 > check Simplified Technical English structure.
-> Part of [claude-skills](../README.md).
+> Part of [claude-skills](../../README.md).
 
 ## What it does
 

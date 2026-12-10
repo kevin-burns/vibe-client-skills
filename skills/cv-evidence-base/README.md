@@ -1,6 +1,6 @@
 # cv-evidence-base
 
-> Interrogates a CV to recover the evidence that never made it onto the page, and grades which roles you are genuinely credible for — including the ones you are not. Part of [claude-skills](../README.md).
+> Interrogates a CV to recover the evidence that never made it onto the page, and grades which roles you are genuinely credible for — including the ones you are not. Part of [claude-skills](../../README.md).
 
 ## What it does
 

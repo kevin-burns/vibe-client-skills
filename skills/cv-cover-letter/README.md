@@ -4,7 +4,7 @@ Draft a cover letter from a job posting and your own CV and evidence base — ma
 that trace to something you actually said, and stopping when the evidence stops rather than
 filling a word count.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 
@@ -82,8 +82,8 @@ must-have was deep Kubernetes ownership. Nothing in the CV would have stopped th
 **So: no hard dependency, and no pretending.** Used alone it says when the letter came out thin
 because the source was thin, and points upstream rather than padding. The family in order:
 
-1. **[`cv-evidence-base`](../cv-evidence-base)** — recovers what is true, including what the CV drops
-2. **[`cv-and-human`](../cv-and-human)** — tailors the CV itself
+1. **[`cv-evidence-base`](https://github.com/kevin-burns/claude-skills/blob/main/cv-evidence-base)** — recovers what is true, including what the CV drops
+2. **[`cv-and-human`](https://github.com/kevin-burns/claude-skills/blob/main/cv-and-human)** — tailors the CV itself
 3. **`cv-cover-letter`** — this one, drawing on both
 
 ## How to use it well
@@ -96,7 +96,7 @@ because the source was thin, and points upstream rather than padding. The family
   convention it is deliberately ignoring.
 - **Answer the open decisions rather than deleting them.** They are the parts only you know, and
   the evidence says the editing is where the value is.
-- **Run [`cv-evidence-base`](../cv-evidence-base) first** if you have not. A thin evidence base
+- **Run [`cv-evidence-base`](https://github.com/kevin-burns/claude-skills/blob/main/cv-evidence-base) first** if you have not. A thin evidence base
   makes a thin letter, and the fix is upstream of here.
 
 ## What it does NOT do
@@ -107,7 +107,7 @@ because the source was thin, and points upstream rather than padding. The family
 - **It does not pad to a length**, and it has no target length.
 - **It does not write "passionate about"** or substitute claimed enthusiasm for evidence.
 - **It does not cite recruiter-survey statistics.**
-- **It does not write or edit your CV** — that is [`cv-and-human`](../cv-and-human).
+- **It does not write or edit your CV** — that is [`cv-and-human`](https://github.com/kevin-burns/claude-skills/blob/main/cv-and-human).
 - **It does not decide whether you should apply.** It reports a failed hard requirement and
   leaves the choice with you.
 - **It does not promise an outcome.** Nothing here predicts a callback, and any tool that tells
@@ -119,7 +119,7 @@ None to install. Three inputs, all supplied by you: the posting, the CV you are 
 optionally `evidence-base.md` from `cv-evidence-base`. Without the evidence base the CV alone is
 the source of truth and the claims table will be thinner.
 
-Uses [`clear-and-human`](../clear-and-human) for register if it is available, and web search, if
+Uses [`clear-and-human`](https://github.com/kevin-burns/claude-skills/blob/main/clear-and-human) for register if it is available, and web search, if
 available, to read a posting from a URL — otherwise paste the text.
 
 ## Licence

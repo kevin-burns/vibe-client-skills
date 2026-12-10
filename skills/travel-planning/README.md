@@ -1,6 +1,6 @@
 # travel-planning
 
-> Turn a trip idea into a structured, editable **itinerary + budget** — a Markdown plan you can act on and tweak by hand. Part of [claude-skills](../README.md).
+> Turn a trip idea into a structured, editable **itinerary + budget** — a Markdown plan you can act on and tweak by hand. Part of [claude-skills](../../README.md).
 
 ## What it does
 

@@ -1,6 +1,6 @@
 # business-plan
 
-> Turn a founder's idea into a realistic, investor-credible **business plan** — full narrative plan, a one-page summary, and a ~300-word investor pitch — as editable Markdown. Its defining feature is honesty. Part of [claude-skills](../README.md).
+> Turn a founder's idea into a realistic, investor-credible **business plan** — full narrative plan, a one-page summary, and a ~300-word investor pitch — as editable Markdown. Its defining feature is honesty. Part of [claude-skills](../../README.md).
 
 ## What it does
 

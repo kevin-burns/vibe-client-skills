@@ -4,7 +4,7 @@ Check whether a Postgres database has enough connections, and where they go, wit
 Law (L = λ × W). It applies the law to queries and to the connections themselves, and it
 works with whatever access you have, down to none.
 
-Part of [claude-skills](../README.md).
+Part of [claude-skills](../../README.md).
 
 ## What it does
 

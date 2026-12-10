@@ -50,7 +50,7 @@ critiques from one angle and does not stray into another's.
    becomes a candidate-decision gap instead.
 
    This lens is a **verifier instance** — it runs the portable verifier contract
-   ([`docs/verifier-contract.md`](../../docs/verifier-contract.md), Profile B) on
+   ([`docs/verifier-contract.md`](https://github.com/kevin-burns/claude-skills/blob/main/docs/verifier-contract.md), Profile B) on
    each CV claim, so it inherits the same discipline as the code fact-verifier:
    - **Source of record = the candidate's real history** (their confirmation, the
      supplied CV, employment record, public commits/repos, certs). Model memory is

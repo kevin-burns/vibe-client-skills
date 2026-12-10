@@ -32,11 +32,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import subprocess
 import re
 import sys
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Callable, Optional
 
 # --- constants --------------------------------------------------------------
@@ -253,9 +254,40 @@ def unmask_urls(line: str, urls: list[str]) -> str:
     return re.sub(r"\x00U(\d+)\x00", lambda m: urls[int(m.group(1))], line)
 
 
+UPSTREAM_BLOB = "https://github.com/kevin-burns/claude-skills/blob/main/"
+REL_LINK_RE = re.compile(r"""\]\(((?:\.\./)+[^)\s#]+)(#[^)\s]*)?\)""")
+
+
+def rewrite_escaping_links(line: str, rel: str, sr: SkillResult, lineno: int) -> str:
+    """Relative links that leave the skill pointed into claude-skills.
+
+    In the plugin a skill sits one level deeper (skills/<name>/), so they would
+    resolve nowhere. The repo README becomes the plugin README; anything else
+    becomes its claude-skills URL on GitHub.
+    """
+    def sub(m):
+        target = posixpath.normpath(posixpath.join(sr.src, posixpath.dirname(rel),
+                                                   m.group(1)))
+        anchor = m.group(2) or ""
+        if target == sr.src or target.startswith(sr.src + "/"):
+            return m.group(0)  # stays inside the skill
+        if target.startswith("../"):
+            sr.warn.append(Item(rel, lineno, f"link {m.group(1)} leaves the source repo"))
+            return m.group(0)
+        if target == "README.md":
+            depth = len(PurePosixPath(rel).parent.parts) + 2  # skills/<name>/<rel dir>
+            new = "../" * depth + "README.md"
+        else:
+            new = UPSTREAM_BLOB + target
+        sr.ok.append(Item(rel, lineno, f"link: {m.group(1)} -> {new}"))
+        return f"]({new}{anchor})"
+    return REL_LINK_RE.sub(sub, line)
+
+
 def rewrite_line(line: str, rel: str, sr: SkillResult, lineno: int,
                  rename_map: dict, siblings: set, in_fence: bool) -> str:
     """Apply mechanical rewrites; flag anything needing judgement. Mutates sr."""
+    line = rewrite_escaping_links(line, rel, sr, lineno)
     line, urls = mask_urls(line)
 
     # 1. path rewrite table

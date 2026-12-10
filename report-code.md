@@ -9,30 +9,30 @@ Line numbers refer to the **source** files.
 | skill | files copied | files skipped | ✅ mechanical | ⚠ judgement | ❌ unportable-as-is | 📄 scripts |
 |---|---|---|---|---|---|---|
 | adr-author | 7 | 16 | 4 | 0 | 0 | 2 |
-| azadvertizer | 3 | 6 | 4 | 2 | 0 | 1 |
-| business-plan | 6 | 2 | 0 | 0 | 0 | 1 |
-| clear-and-human | 12 | 5 | 7 | 0 | 0 | 3 |
+| azadvertizer | 3 | 6 | 5 | 2 | 0 | 1 |
+| business-plan | 6 | 2 | 1 | 0 | 0 | 1 |
+| clear-and-human | 12 | 5 | 8 | 0 | 0 | 3 |
 | convert-to-webp | 1 | 0 | 1 | 0 | 0 | 0 |
-| cv-and-human | 14 | 3 | 0 | 5 | 0 | 2 |
-| cv-cover-letter | 3 | 1 | 0 | 0 | 0 | 0 |
-| cv-evidence-base | 8 | 8 | 0 | 0 | 0 | 0 |
+| cv-and-human | 14 | 3 | 2 | 5 | 0 | 2 |
+| cv-cover-letter | 3 | 1 | 6 | 0 | 0 | 0 |
+| cv-evidence-base | 8 | 8 | 1 | 0 | 0 | 0 |
 | excalidraw-diagram | 49 | 1 | 0 | 0 | 0 | 4 |
 | frontier-rounds | 2 | 0 | 2 | 1 | 0 | 0 |
 | hook-and-human | 3 | 1 | 2 | 0 | 0 | 0 |
 | markdown-converter | 2 | 1 | 1 | 0 | 0 | 0 |
-| nano-banana-pro-json | 6 | 1 | 25 | 0 | 0 | 1 |
-| pg-capacity | 5 | 1 | 5 | 0 | 0 | 1 |
+| nano-banana-pro-json | 6 | 1 | 26 | 0 | 0 | 1 |
+| pg-capacity | 5 | 1 | 6 | 0 | 0 | 1 |
 | readability | 4 | 2 | 2 | 7 | 0 | 1 |
-| report-builder | 4 | 4 | 3 | 4 | 0 | 1 |
+| report-builder | 4 | 4 | 4 | 4 | 0 | 1 |
 | social-image-prep | 1 | 0 | 1 | 0 | 0 | 0 |
-| source-snapshot | 3 | 2 | 4 | 6 | 0 | 1 |
+| source-snapshot | 3 | 2 | 7 | 6 | 0 | 1 |
 | spec-ready | 11 | 16 | 2 | 4 | 0 | 6 |
 | spec-to-tickets | 9 | 28 | 1 | 2 | 0 | 3 |
-| terraform-registry | 3 | 8 | 3 | 1 | 0 | 1 |
-| terragrunt-skill | 39 | 37 | 6 | 6 | 0 | 6 |
-| tofu-registry | 6 | 1 | 4 | 0 | 0 | 3 |
-| travel-planning | 2 | 1 | 0 | 0 | 0 | 0 |
-| ux-audit | 2 | 4 | 1 | 0 | 0 | 0 |
+| terraform-registry | 3 | 8 | 5 | 1 | 0 | 1 |
+| terragrunt-skill | 39 | 37 | 7 | 6 | 0 | 6 |
+| tofu-registry | 6 | 1 | 6 | 0 | 0 | 3 |
+| travel-planning | 2 | 1 | 1 | 0 | 0 | 0 |
+| ux-audit | 2 | 4 | 2 | 0 | 0 | 0 |
 
 ## adr-author
 
@@ -59,6 +59,7 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L7: link: ../README.md -> ../../README.md
 - `SKILL.md` L111: path: ~/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
 - `SKILL.md` L129: path: $HOME/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
 - `SKILL.md` L137: path: $HOME/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
@@ -79,7 +80,7 @@ Files skipped: `evals/eval.json`, `evals/fixtures/polPolsetRole.json`, `evals/fi
 ## business-plan
 
 **✅ Translated mechanically**
-- (none)
+- `README.md` L3: link: ../README.md -> ../../README.md
 
 **⚠ Needs agent judgement (Phase 2)**
 - (none)
@@ -98,6 +99,7 @@ Files skipped: `evals/evals.json`, `tests/test_financials.py`
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
 - `SKILL.md` L5: frontmatter: allowed-tools (Read, Write, Edit, Grep, Glob, AskUserQuestion) dropped; Claude tool names, and Vibe does not enforce the key
+- `README.md` L6: link: ../README.md -> ../../README.md
 - `README.md` L174: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
 - `README.md` L175: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
 - `README.md` L176: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
@@ -138,7 +140,8 @@ Files skipped: (none)
 ## cv-and-human
 
 **✅ Translated mechanically**
-- (none)
+- `README.md` L3: link: ../README.md -> ../../README.md
+- `references/red-team.md` L53: link: ../../docs/verifier-contract.md -> https://github.com/kevin-burns/claude-skills/blob/main/docs/verifier-contract.md
 
 **⚠ Needs agent judgement (Phase 2)**
 - `SKILL.md` L308: Haiku: Claude model name; drop or genericise for Vibe
@@ -160,7 +163,12 @@ Files skipped: `evals/evals.json`, `tests/test_li_profile_check.py`, `tests/test
 ## cv-cover-letter
 
 **✅ Translated mechanically**
-- (none)
+- `README.md` L7: link: ../README.md -> ../../README.md
+- `README.md` L85: link: ../cv-evidence-base -> https://github.com/kevin-burns/claude-skills/blob/main/cv-evidence-base
+- `README.md` L86: link: ../cv-and-human -> https://github.com/kevin-burns/claude-skills/blob/main/cv-and-human
+- `README.md` L99: link: ../cv-evidence-base -> https://github.com/kevin-burns/claude-skills/blob/main/cv-evidence-base
+- `README.md` L110: link: ../cv-and-human -> https://github.com/kevin-burns/claude-skills/blob/main/cv-and-human
+- `README.md` L122: link: ../clear-and-human -> https://github.com/kevin-burns/claude-skills/blob/main/clear-and-human
 
 **⚠ Needs agent judgement (Phase 2)**
 - (none)
@@ -177,7 +185,7 @@ Files skipped: `evals/grade.py`
 ## cv-evidence-base
 
 **✅ Translated mechanically**
-- (none)
+- `README.md` L3: link: ../README.md -> ../../README.md
 
 **⚠ Needs agent judgement (Phase 2)**
 - (none)
@@ -268,6 +276,7 @@ Files skipped: `evals/evals.json`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L3: link: ../README.md -> ../../README.md
 - `README.md` L19: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
 - `README.md` L23: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
 - `README.md` L28: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
@@ -309,6 +318,7 @@ Files skipped: `tests/test_model_choice.py`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L7: link: ../README.md -> ../../README.md
 - `README.md` L86: path: $HOME/.claude/skills/pg-capacity -> ~/.vibe/plugins/vibe-skills/skills/pg-capacity
 - `README.md` L210: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
 - `SKILL.md` L48: path: $HOME/.claude/skills/pg-capacity -> ~/.vibe/plugins/vibe-skills/skills/pg-capacity
@@ -354,6 +364,7 @@ Files skipped: `evals/evals.json`, `tests/test_cohesion_report.py`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L6: link: ../README.md -> ../../README.md
 - `SKILL.md` L30: path: ~/.claude/skills/report-builder -> ~/.vibe/plugins/vibe-skills/skills/report-builder
 - `SKILL.md` L40: path: $HOME/.claude/skills/report-builder -> ~/.vibe/plugins/vibe-skills/skills/report-builder
 
@@ -393,6 +404,9 @@ Files skipped: (none)
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L6: link: ../README.md -> ../../README.md
+- `README.md` L33: link: ../markdown-converter -> https://github.com/kevin-burns/claude-skills/blob/main/markdown-converter
+- `README.md` L82: link: ../terraform-registry -> https://github.com/kevin-burns/claude-skills/blob/main/terraform-registry
 - `SKILL.md` L94: path: ~/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
 - `SKILL.md` L104: path: $HOME/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
 - `SKILL.md` L106: path: $HOME/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
@@ -464,6 +478,8 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L6: link: ../README.md -> ../../README.md
+- `README.md` L96: link: ../source-snapshot -> https://github.com/kevin-burns/claude-skills/blob/main/source-snapshot
 - `SKILL.md` L41: path: $HOME/.claude/skills/terraform-registry -> ~/.vibe/plugins/vibe-skills/skills/terraform-registry
 - `SKILL.md` L41: path: $HOME/.agents/skills/terraform-registry -> ~/.vibe/plugins/vibe-skills/skills/terraform-registry
 
@@ -483,6 +499,7 @@ Files skipped: `evals/eval.json`, `evals/fixtures/cache/v1_modules_Azure_avm-res
 
 **✅ Translated mechanically**
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L8: link: ../README.md -> ../../README.md
 - `README.md` L197: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
 - `README.md` L216: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
 - `SKILL.md` L485: path: ~/.claude/skills/terragrunt-skill -> ~/.vibe/plugins/vibe-skills/skills/terragrunt-skill
@@ -515,6 +532,8 @@ Files skipped: `evals/.gitignore`, `evals/README.md`, `evals/RESULTS.md`, `evals
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L6: link: ../README.md -> ../../README.md
+- `README.md` L104: link: ../terraform-registry -> https://github.com/kevin-burns/claude-skills/blob/main/terraform-registry
 - `README.md` L126: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
 - `SKILL.md` L26: path: $HOME/.claude/skills/tofu-registry -> ~/.vibe/plugins/vibe-skills/skills/tofu-registry
 - `SKILL.md` L26: path: $HOME/.agents/skills/tofu-registry -> ~/.vibe/plugins/vibe-skills/skills/tofu-registry
@@ -536,7 +555,7 @@ Files skipped: `tests/test_tofu_registry.py`
 ## travel-planning
 
 **✅ Translated mechanically**
-- (none)
+- `README.md` L3: link: ../README.md -> ../../README.md
 
 **⚠ Needs agent judgement (Phase 2)**
 - (none)
@@ -554,6 +573,7 @@ Files skipped: `evals/evals.json`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
+- `README.md` L7: link: ../README.md -> ../../README.md
 
 **⚠ Needs agent judgement (Phase 2)**
 - (none)
