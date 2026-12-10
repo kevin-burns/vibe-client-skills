@@ -108,7 +108,7 @@ source).
 
 **Run the helper by its absolute path — never a relative one.** The script sits next to this
 SKILL.md, inside the base directory announced when the skill loads (usually
-`vibe-skills/azadvertizer`, or a plugin path if installed that way). You'll normally be
+`~/.vibe/plugins/vibe-skills/skills/azadvertizer`, or a plugin path if installed that way). You'll normally be
 working inside some *other* repo — an Azure IaC / landing-zone project — so a bare relative
 path like `azadvertizer/scripts/azadvertizer.py` will **not** resolve and the script never
 runs.
@@ -126,7 +126,7 @@ calls, so re-declare `azadv` in every block (or just write the full `uv run <pat
 # Resolve uv even when it's not on a bare PATH — non-interactive shells sometimes drop
 # ~/.local/bin or the Homebrew bin, which is the usual cause of `uv: command not found`:
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
-azadv() { python3 "vibe-skills/azadvertizer/scripts/azadvertizer.py" "$@"; }   # use the announced base dir
+azadv() { "$UV" run "~/.vibe/plugins/vibe-skills/skills/azadvertizer/scripts/azadvertizer.py" "$@"; }   # use the announced base dir
 
 azadv status                # offline; confirms the runner + path resolve and shows cache state
 azadv fetch                 # downloads policies, roles and initiatives (one file) into the cache
@@ -134,7 +134,7 @@ azadv fetch                 # downloads policies, roles and initiatives (one fil
 
 The script is stdlib-only and needs Python ≥3.12, so if (and only if) uv is genuinely not
 installed you can swap the runner for plain python3 — same arguments:
-`azadv() { python3 "vibe-skills/azadvertizer/scripts/azadvertizer.py" "$@"; }` (python3 ≥3.12).
+`azadv() { python3 "~/.vibe/plugins/vibe-skills/skills/azadvertizer/scripts/azadvertizer.py" "$@"; }` (python3 ≥3.12).
 
 If a call fails with `command not found` (uv unresolved) or `No such file or directory` (wrong
 path), fix the runner/path — re-resolve uv as above, or use the announced base directory.

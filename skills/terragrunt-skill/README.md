@@ -194,7 +194,7 @@ claude plugin install claude-skills@kevin-burns
 ```
 
 **By hand**, if you would rather not use a marketplace: copy the `terragrunt-skill/` directory
-into `vibe-skills/skills/`. Everything the skill needs is inside it.
+into `~/.vibe/plugins/vibe-skills/skills/skills/`. Everything the skill needs is inside it.
 
 ### Check it actually loaded
 
@@ -213,7 +213,7 @@ registered and the skill did not load.
 installed this way will not appear in a safe-mode session. That is not a broken install.
 
 Once loaded, the skill is namespaced as `terragrunt-skill:terragrunt-skill` — a copy placed directly in
-`vibe-skills/skills/` appears unnamespaced instead, and the two can coexist.
+`~/.vibe/plugins/vibe-skills/skills/skills/` appears unnamespaced instead, and the two can coexist.
 
 To remove it:
 

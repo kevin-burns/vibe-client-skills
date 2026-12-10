@@ -36,7 +36,7 @@ claude plugin install claude-skills@kevin-burns
 ```
 
 **By hand**, if you would rather not use a marketplace: copy the `adr-author/` directory into
-`vibe-skills/skills/`. Everything the skill needs is inside it.
+`~/.vibe/plugins/vibe-skills/skills/skills/`. Everything the skill needs is inside it.
 
 ### Check it actually loaded
 

@@ -7,7 +7,7 @@ Part of [claude-skills](../README.md).
 
 ## What it does
 
-Same input → same artifact → same downstream behaviour. Live `open_url` on every run is
+Same input → same artifact → same downstream behaviour. Live `WebFetch` on every run is
 the non-determinism this removes.
 
 ```bash

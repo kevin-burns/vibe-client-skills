@@ -23,7 +23,7 @@ each command block; shell state does not carry between tool calls. The name avoi
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
-TOFUREG_DIR="${TOFUREG_DIR:-$(ls -d "vibe-skills/tofu-registry" "vibe-skills/tofu-registry" "$HOME/.copilot/skills/tofu-registry" 2>/dev/null | head -1)}"
+TOFUREG_DIR="${TOFUREG_DIR:-$(ls -d "~/.vibe/plugins/vibe-skills/skills/tofu-registry" "~/.vibe/plugins/vibe-skills/skills/tofu-registry" "$HOME/.copilot/skills/tofu-registry" 2>/dev/null | head -1)}"
 tofureg() { "$UV" run python "$TOFUREG_DIR/tofu_registry.py" "$@"; }
 tofureg search vpc --type module
 ```

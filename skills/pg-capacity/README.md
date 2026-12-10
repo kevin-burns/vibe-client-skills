@@ -83,7 +83,7 @@ Do these steps at the start of each shell session.
 
    ```bash
    UV="$(command -v uv || ls "$HOME/.local/bin/uv" /opt/homebrew/bin/uv 2>/dev/null | head -1)"
-   PGCAP_DIR="${PGCAP_DIR:-vibe-skills/pg-capacity}"
+   PGCAP_DIR="${PGCAP_DIR:-~/.vibe/plugins/vibe-skills/skills/pg-capacity}"
    pgcap() { "$UV" run "$PGCAP_DIR/pg_capacity.py" "$@"; }
    ```
 
@@ -207,7 +207,7 @@ claude plugin install claude-skills@kevin-burns
 ```
 
 **By hand**, without a marketplace: copy the `pg-capacity/` directory into
-`vibe-skills/skills/`. The directory contains all the files that the skill needs.
+`~/.vibe/plugins/vibe-skills/skills/skills/`. The directory contains all the files that the skill needs.
 
 ### Make sure that it loaded
 

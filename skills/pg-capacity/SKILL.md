@@ -45,7 +45,7 @@ start of each command block; shell state does not carry between tool calls.
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
-PGCAP_DIR="${PGCAP_DIR:-$(ls -d "vibe-skills/pg-capacity" "vibe-skills/pg-capacity" "$HOME/.copilot/skills/pg-capacity" 2>/dev/null | head -1)}"
+PGCAP_DIR="${PGCAP_DIR:-$(ls -d "~/.vibe/plugins/vibe-skills/skills/pg-capacity" "~/.vibe/plugins/vibe-skills/skills/pg-capacity" "$HOME/.copilot/skills/pg-capacity" 2>/dev/null | head -1)}"
 pgcap() { "$UV" run "$PGCAP_DIR/pg_capacity.py" "$@"; }
 
 # rung 0: three servers with pools of 5, nine one-shot CLI calls in a burst

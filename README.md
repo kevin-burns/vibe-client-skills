@@ -48,6 +48,12 @@ Per skill it applies only mechanical translations, then reports. Two hard rules:
 2. **Path rewrites point into `vibe-skills/<name>/`**, never at
    `~/.claude/skills/...`, so each skill is a self-contained package.
 
+**Target: Vibe Code** (decided 2026-12-10). `--target code`, the default, keeps `uv run`,
+Homebrew and macOS tools, since Code runs on the local machine, and rewrites skill paths
+to `~/.vibe/plugins/vibe-skills/skills/<name>`. `--target work` applies the Vibe Work
+sandbox rules below (stdlib `python3`, no uv or Homebrew). The five pilot skills were
+ported for Work and still carry those rewrites.
+
 Three guards, added 2026-12-10:
 
 - **A staged skill is not overwritten without `--force`.** Staged skills carry hand fixes

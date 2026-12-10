@@ -38,7 +38,7 @@ Define a `tfreg` shell function at the **start of each command block**, then cal
 # shells often drop ~/.local/bin or the Homebrew bin, which is the usual cause of
 # `uv: command not found`:
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
-TFREG_DIR="${TFREG_DIR:-$(ls -d "vibe-skills/terraform-registry" "vibe-skills/terraform-registry" "$HOME/.copilot/skills/terraform-registry" 2>/dev/null | head -1)}"
+TFREG_DIR="${TFREG_DIR:-$(ls -d "~/.vibe/plugins/vibe-skills/skills/terraform-registry" "~/.vibe/plugins/vibe-skills/skills/terraform-registry" "$HOME/.copilot/skills/terraform-registry" 2>/dev/null | head -1)}"
 tfreg() { "$UV" run python "$TFREG_DIR/registry_helper.py" "$@"; }
 tfreg search vpc --provider aws --limit 5   # confirms the runner + path resolve
 ```

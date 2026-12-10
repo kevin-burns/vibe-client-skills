@@ -96,7 +96,7 @@ in Considered Options and never bind. `references/writing-guide.md` has the full
 Run the self-check on the written file. It uses no model and no network.
 
 ```bash
-CHECK="$( { for f in "$PWD/.claude/skills/adr-author/scripts/check_record.py" "vibe-skills/adr-author/scripts/check_record.py" "vibe-skills/adr-author/scripts/check_record.py"; do [ -f "$f" ] && echo "$f"; done; find -L "$HOME/.claude" "$HOME/.agents" "$HOME/.codex" -path '*adr-author/scripts/check_record.py' 2>/dev/null; } | head -1)"
+CHECK="$( { for f in "$PWD/.claude/skills/adr-author/scripts/check_record.py" "~/.vibe/plugins/vibe-skills/skills/adr-author/scripts/check_record.py" "~/.vibe/plugins/vibe-skills/skills/adr-author/scripts/check_record.py"; do [ -f "$f" ] && echo "$f"; done; find -L "$HOME/.claude" "$HOME/.agents" "$HOME/.codex" -path '*adr-author/scripts/check_record.py' 2>/dev/null; } | head -1)"
 echo "$CHECK"
 python3 "$CHECK" docs/adr/0007-billing-reads-ledger-through-api.md --repo . --sources "$D/notes.md"
 python3 "$CHECK" docs/adr/0007-billing-reads-ledger-through-api.md --repo . --sources "$D/notes.md" --intended PlannedName

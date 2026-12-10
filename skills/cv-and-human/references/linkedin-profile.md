@@ -216,11 +216,11 @@ by hand.
 Run it from inside the `cv-and-human` directory:
 
 ```bash
-python3 scripts/li_profile_check.py profile.json
+uv run scripts/li_profile_check.py profile.json
 # or pipe JSON on stdin:
-cat profile.json | python3 scripts/li_profile_check.py
+cat profile.json | uv run scripts/li_profile_check.py
 # machine-readable output:
-python3 scripts/li_profile_check.py profile.json --json
+uv run scripts/li_profile_check.py profile.json --json
 ```
 
 Exit code is `0` when everything checked is within limits, `1` otherwise — use

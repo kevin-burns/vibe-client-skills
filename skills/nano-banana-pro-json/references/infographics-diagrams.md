@@ -56,7 +56,7 @@ rendered in quotes, and state legibility requirements:
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" /opt/homebrew/bin/uv 2>/dev/null | head -1)"
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+"$UV" run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "A clean corporate-flat infographic titled \"How Composting Works\", vertical 4-step numbered timeline top to bottom. Steps, in order, with these exact labels: \"1. Collect scraps\", \"2. Layer greens and browns\", \"3. Turn and aerate\", \"4. Harvest compost\". Each step a simple flat icon plus its label. Muted green and earth palette, generous spacing, large legible sans-serif text, plenty of negative space." \
   --filename "composting-infographic.png" --aspect-ratio 4:5 --resolution 2K
 ```

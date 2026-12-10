@@ -171,10 +171,10 @@ ships as `/usr/bin/python3` — fails at `--help`). Run them by absolute path so
 working directory:
 
 ```bash
-python3 vibe-skills/clear-and-human/scripts/register_report.py draft.md
-python3 vibe-skills/clear-and-human/scripts/register_report.py --json draft.md
-python3 vibe-skills/clear-and-human/scripts/fidelity_check.py draft.md rewrite.md
-python3 vibe-skills/clear-and-human/scripts/ste_check.py --kind procedure runbook.md
+uv run ~/.vibe/plugins/vibe-skills/skills/clear-and-human/scripts/register_report.py draft.md
+uv run ~/.vibe/plugins/vibe-skills/skills/clear-and-human/scripts/register_report.py --json draft.md
+uv run ~/.vibe/plugins/vibe-skills/skills/clear-and-human/scripts/fidelity_check.py draft.md rewrite.md
+uv run ~/.vibe/plugins/vibe-skills/skills/clear-and-human/scripts/ste_check.py --kind procedure runbook.md
 ```
 
 Flags worth knowing: `register_report.py` takes `--stance personal|impersonal|unset` and

@@ -50,8 +50,8 @@ What the gate cannot stop, stated plainly:
   whole copy, which shows up only in the transcript path recorded in readiness.json.
 - **Editing readiness.json.** A hand-edited verdict is not re-checked by the guard.
 - **The guard's reach.** It watches the Write and Edit tools on files named `prd.md` and `spec.md`;
-  a write through the sandbox bash tool or under another name is not seen.
-- **Codex.** Transcripts are read from `vibe-skills/sessions/`. `codex exec --help` (checked
+  a write through Bash or under another name is not seen.
+- **Codex.** Transcripts are read from `~/.vibe/plugins/vibe-skills/skills/sessions/`. `codex exec --help` (checked
   2026-11-11) offers `--ephemeral` and a read-only sandbox but no way to turn tools off, so the gate
   does not call it as a verifier; Codex sessions use the subagent or session-model path, or a local
   Ollama model.

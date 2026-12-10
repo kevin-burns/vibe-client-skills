@@ -14,7 +14,7 @@ Generate and edit images using Google's Nano Banana models (Gemini image API) wi
 Run the script using absolute path (do NOT cd to skill directory first):
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py --prompt "description" --filename "output.png" [options]
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py --prompt "description" --filename "output.png" [options]
 ```
 
 **Important:** Always run from the user's current working directory so images save where the user is working.
@@ -25,7 +25,7 @@ python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py --prompt "des
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv 2>/dev/null | head -1)"
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py --prompt "..." --filename "..."
+"$UV" run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py --prompt "..." --filename "..."
 ```
 
 ## Choosing the model
@@ -55,7 +55,7 @@ Prices are from Google's [Gemini API pricing page](https://ai.google.dev/gemini-
 Works identically to the original nano-banana-pro skill:
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py --prompt "A serene Japanese garden" --filename "2025-11-23-14-23-05-japanese-garden.png"
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py --prompt "A serene Japanese garden" --filename "2025-11-23-14-23-05-japanese-garden.png"
 ```
 
 ## Style Presets
@@ -72,7 +72,7 @@ Use `--style-preset NAME` to apply a curated camera/lighting/composition profile
 
 Example:
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "portrait of a woman in a garden" \
   --filename "2025-11-23-14-23-05-studio-portrait.png" \
   --style-preset photorealistic-studio
@@ -124,13 +124,13 @@ Use `--json-config` with a file path or inline JSON string:
 
 ```bash
 # Inline JSON
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "mountain landscape" \
   --filename "output.png" \
   --json-config '{"style_parameters":{"camera":{"focal_length":"24mm","aperture":"f/8"}}}'
 
 # File path
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "mountain landscape" \
   --filename "output.png" \
   --json-config config.json
@@ -183,7 +183,7 @@ Choices: `1:1`, `4:3`, `3:4`, `16:9`, `9:16`, `3:2`, `2:3`, `4:5`, `5:4`, `21:9`
 A numeric ratio written in the prompt text also works, although the script does not parse it. On 2026-12-10, `lite` (1:1, 16:9, 9:16, 4:5, 21:9) and `nb3` (16:9, 9:16, 21:9) returned the same pixel size from "…, 16:9 aspect ratio" in the prompt as from the flag, one run each at 1K. A ratio in words does not: "very tall vertical banner" came back 9:16, not 1:4. Still pass `--aspect-ratio`: it is the only route that sends the ratio to the API itself.
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "cityscape at dusk" \
   --filename "output.png" \
   --aspect-ratio 16:9
@@ -196,7 +196,7 @@ Can also be set via JSON `output_settings.aspect_ratio`. CLI flag takes preceden
 Use `--photorealistic` to auto-inject quality markers (8k, ultra-sharp, hyperrealistic, visible pores, natural skin texture, etc.):
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "portrait of an elderly fisherman" \
   --filename "output.png" \
   --photorealistic
@@ -213,7 +213,7 @@ All options can be combined. Precedence rules:
 
 Example combining everything:
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "portrait of a woman on a rooftop at sunset" \
   --filename "2025-11-23-14-23-05-rooftop-portrait.png" \
   --style-preset cinematic \
@@ -265,7 +265,7 @@ When modifying an existing image:
 3. All style/preset/photorealistic options work with editing too
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "make it look like a cinematic film still" \
   --filename "2025-11-23-14-25-30-cinematic-edit.png" \
   --input-image "original-photo.jpg" \
@@ -287,7 +287,7 @@ Set via JSON config `output_settings.format`, filename extension, or `--webp` fl
 Use `--webp` to force WebP output regardless of filename extension:
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "sunset over ocean" \
   --filename "2025-11-23-14-23-05-sunset.png" \
   --webp
@@ -301,13 +301,13 @@ Use `--quality` (1-100, default 80) to control JPEG/WebP compression:
 
 ```bash
 # High quality WebP
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "detailed macro photo" \
   --filename "output.webp" \
   --quality 95
 
 # Smaller file size
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "web thumbnail" \
   --filename "output.webp" \
   --quality 60
@@ -326,14 +326,14 @@ Quality has no effect on PNG output (always lossless).
 
 **Simple generation:**
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "A cat wearing a tiny hat" \
   --filename "2025-11-23-14-23-05-cat-hat.png"
 ```
 
 **Studio portrait with preset:**
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "professional headshot of a young CEO" \
   --filename "2025-11-23-14-23-05-ceo-headshot.png" \
   --style-preset photorealistic-studio \
@@ -343,7 +343,7 @@ python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
 
 **Cinematic landscape with custom JSON:**
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "misty mountain valley at dawn" \
   --filename "2025-11-23-14-23-05-mountain-dawn.png" \
   --json-config '{"style_parameters":{"camera":{"focal_length":"24mm","aperture":"f/11"},"lighting":{"setup":"Soft diffused dawn light","color_temperature":"4000K warm"}}}' \
@@ -353,7 +353,7 @@ python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
 
 **Nostalgic film edit:**
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "add warm film grain and a slight vignette" \
   --filename "2025-11-23-14-23-05-nostalgic-edit.png" \
   --input-image "modern-photo.jpg" \

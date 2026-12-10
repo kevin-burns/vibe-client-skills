@@ -28,7 +28,7 @@ decides.
 
 Scripts live in this skill's `scripts/` directory; run them with `uv run` or `python3`, always
 from the repository root (the gate finds the session transcript and `.spec-ready/items.json` from
-there), and give the the sandbox bash tool call a timeout of at least 180000 ms: verifier calls run in parallel but
+there), and give the Bash call a timeout of at least 180000 ms: verifier calls run in parallel but
 each may take up to a minute. Keep proposals and the gate's files in a scratch directory `$D`
 (`mktemp -d`) until you write.
 

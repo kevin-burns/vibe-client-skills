@@ -87,7 +87,7 @@ A good skeleton:
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" /opt/homebrew/bin/uv 2>/dev/null | head -1)"
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+"$UV" run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "Flat vector logo for Chaptr, a podcast-tools brand. Style: modern, friendly, technical. An abstract chapter-marker bookmark forming a play triangle. Minimal, clean, strong silhouette, generous negative space, scalable. Palette: deep indigo and warm coral. Solid flat shapes, no gradients, no 3D, no shadows, no photorealism. Centered on a plain white background." \
   --filename "logo-chaptr-v1-bookmark.png" --aspect-ratio 1:1 --resolution 2K
 ```

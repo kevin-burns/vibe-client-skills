@@ -16,16 +16,16 @@ Dependencies (`google-genai`, `pillow`) are auto-installed by UV via inline scri
 
 ```bash
 # Simple prompt (backward compatible with original skill)
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "A cat on a windowsill" --filename "cat.png"
 
 # With a style preset
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "portrait of a musician" --filename "portrait.webp" \
   --style-preset cinematic --webp
 
 # With JSON config
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+uv run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "mountain landscape" --filename "landscape.webp" \
   --json-config '{"style_parameters":{"camera":{"focal_length":"24mm"}}}' --webp
 ```

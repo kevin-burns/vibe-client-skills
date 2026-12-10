@@ -71,6 +71,35 @@ VOCAB_RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\bBash\b"), "the sandbox bash tool"),
 ]
 
+# Vibe Code (the CLI and desktop Code mode) runs on the local machine, so uv,
+# Homebrew and macOS binaries are available, and it has subagents. Tool names
+# below are from docs.mistral.ai/vibe/code (safety-approvals-permissions and
+# skills pages, read 2026-12-10). Vibe Code's web-fetch and to-do tools are not
+# named there, so those are flagged rather than rewritten.
+# The rules above (VOCAB_RULES, FLAG_RULES, the uv contract) are Vibe WORK's.
+CODE_VOCAB_RULES: list[tuple[re.Pattern, str]] = [
+    (re.compile(r"\bRead(\s*\()"), r"read_file\1"),
+    (re.compile(r"\bAskUserQuestion\b"), "ask_user_question"),
+    (re.compile(r"\bBash tool\b"), "bash tool"),
+]
+CODE_FLAG_RULES: list[tuple[re.Pattern, str]] = [
+    (re.compile(r"""\b(sonnet|opus|haiku|fable)\b""", re.I),
+     "Claude model name; drop or genericise for Vibe"),
+    (re.compile(r"""\b(TodoWrite|WebFetch|WebSearch)\b"""),
+     "Claude tool name; Vibe Code's equivalent is not documented, rephrase"),
+    (re.compile(r"""\b(general-purpose|claude-code-guide)\b"""),
+     "Claude agent type; Vibe Code spawns a generic subagent or a custom one"),
+    (re.compile(r"""check\.sh"""),
+     "host repo pipeline script; port it too or drop the reference"),
+    (re.compile(r"""\bc7search\b"""),
+     "sibling skill not ported to vibe-skills; adjust reference"),
+    (re.compile(r"""\bfact-verifier\b"""),
+     "named Claude agent; no equivalent in Vibe, drop or rephrase"),
+    (re.compile(r"""~/\.claude\b|\bCLAUDE\.md\b"""),
+     "Claude Code config path; Vibe Code uses ~/.vibe and AGENTS.md-style files"),
+]
+TARGET = "code"
+
 UV_RESOLVE_RE = re.compile(r"""UV="\$\(command -v uv|command -v uv\b""")
 # `uv run` / `"$UV" run` seeded with python3, only when they launch a skill script.
 UV_RUN_RE = re.compile(r"""(?:"\$UV"|(?<![\w$./-])uv)(\s+)run(\s+)(?=(?:["']?)[\w./$~"'-]*scripts/)""")
@@ -231,22 +260,26 @@ def rewrite_line(line: str, rel: str, sr: SkillResult, lineno: int,
     def path_sub(m):
         stem = m.group(1)
         new_stem = rename_map.get(stem, stem)
-        sr.ok.append(Item(rel, lineno,
-                          f"path: {m.group(0)} -> vibe-skills/{new_stem}"))
-        return f"vibe-skills/{new_stem}"
+        # Code: where the plugin is installed (README); Work: a label only
+        target = (f"~/.vibe/plugins/vibe-skills/skills/{new_stem}" if TARGET == "code"
+                  else f"vibe-skills/{new_stem}")
+        sr.ok.append(Item(rel, lineno, f"path: {m.group(0)} -> {target}"))
+        return target
 
     line = PATH_RE.sub(path_sub, line)
 
     # 2. vocabulary rewrite table
-    for pattern, repl in VOCAB_RULES:
+    for pattern, repl in (CODE_VOCAB_RULES if TARGET == "code" else VOCAB_RULES):
         new_line, n = pattern.subn(repl, line)
         if n:
             sr.ok.append(Item(rel, lineno,
                               f"vocab: {pattern.pattern} -> {repl}"))
             line = new_line
 
-    # 3. uv contract
-    if UV_RESOLVE_RE.search(line):
+    # 3. uv contract (Vibe Work only: Code runs locally, where uv exists)
+    if TARGET == "code":
+        pass
+    elif UV_RESOLVE_RE.search(line):
         sr.warn.append(Item(rel, lineno,
                             "uv resolution shim (command -v uv / fallback paths) is "
                             "host-specific; drop it and call python3 directly in Phase 2"))
@@ -268,7 +301,7 @@ def rewrite_line(line: str, rel: str, sr: SkillResult, lineno: int,
                                 "python3"))
 
     # 4. flag rules (never rewritten)
-    for pattern, note in FLAG_RULES:
+    for pattern, note in (CODE_FLAG_RULES if TARGET == "code" else FLAG_RULES):
         m = pattern.search(line)
         if m:
             bucket = sr.blocked if note.startswith("NO-IMPORT") else sr.warn
@@ -565,6 +598,7 @@ def build_report(results: list[SkillResult], argv: list[str], dry_run: bool,
     tb = sum(len(r.blocked) for r in results)
     out = ["# Vibe Skills porting report", "",
            f"Command: `{' '.join(argv)}`",
+           f"Target: Vibe {TARGET.title()}",
            f"Destination: `{dest}`" + (" (dry run, nothing written)" if dry_run else ""),
            "",
            "Line numbers refer to the **source** files.",
@@ -612,6 +646,9 @@ def main() -> int:
     p.add_argument("--report", default=None,
                    help="report path (default: <dest>/report.md; stdout on --dry-run)")
     p.add_argument("--dry-run", action="store_true", help="write nothing, print the report")
+    p.add_argument("--target", choices=("code", "work"), default="code",
+                   help="code: Vibe Code, local machine, keeps uv (default); "
+                        "work: Vibe Work sandbox, stdlib python3, no uv or Homebrew")
     p.add_argument("--force", action="store_true",
                    help="overwrite skills that are already staged (erases hand fixes)")
     p.add_argument("--check", action="store_true",
@@ -625,6 +662,8 @@ def main() -> int:
     if not repo.is_dir():
         print(f"error: repo not found: {repo}", file=sys.stderr)
         return 2
+    global TARGET
+    TARGET = a.target
     if a.check:
         return check_sources(repo, dest)
     if not a.skills and not a.all:

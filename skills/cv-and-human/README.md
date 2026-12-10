@@ -113,5 +113,5 @@ this skill. The optional red-team's measured ATS lens uses `scripts/ats_adversar
 directory:
 
 ```bash
-python3 scripts/li_profile_check.py profile.json
+uv run scripts/li_profile_check.py profile.json
 ```

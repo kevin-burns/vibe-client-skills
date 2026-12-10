@@ -1,51 +1,46 @@
 # Vibe Skills porting report
 
-Command: `skill-porter.py clear-and-human cv-and-human cv-cover-letter cv-evidence-base adr-author spec-ready spec-to-tickets frontier-rounds pg-capacity terraform-registry tofu-registry terragrunt-skill azadvertizer ux-audit excalidraw-diagram social-image-prep source-snapshot business-plan travel-planning nano-banana-pro-json --report report-batch2.md`
+Command: `skill-porter.py clear-and-human cv-and-human cv-cover-letter cv-evidence-base adr-author spec-ready spec-to-tickets frontier-rounds pg-capacity terraform-registry tofu-registry terragrunt-skill azadvertizer ux-audit excalidraw-diagram social-image-prep source-snapshot business-plan travel-planning nano-banana-pro-json --force --report report-batch2.md`
+Target: Vibe Code
 Destination: `/Users/kevinburns/Developer/vibe-skills`
 
 Line numbers refer to the **source** files.
 
 | skill | files copied | files skipped | ✅ mechanical | ⚠ judgement | ❌ unportable-as-is | 📄 scripts |
 |---|---|---|---|---|---|---|
-| clear-and-human | 12 | 5 | 11 | 3 | 0 | 3 |
-| cv-and-human | 14 | 3 | 4 | 28 | 0 | 2 |
+| clear-and-human | 12 | 5 | 6 | 2 | 0 | 3 |
+| cv-and-human | 14 | 3 | 0 | 25 | 0 | 2 |
 | cv-cover-letter | 3 | 1 | 0 | 13 | 0 | 0 |
-| cv-evidence-base | 8 | 8 | 0 | 14 | 0 | 0 |
-| adr-author | 7 | 16 | 4 | 5 | 0 | 2 |
-| spec-ready | 11 | 16 | 4 | 12 | 0 | 6 |
-| spec-to-tickets | 9 | 28 | 1 | 8 | 0 | 3 |
+| cv-evidence-base | 8 | 8 | 0 | 13 | 0 | 0 |
+| adr-author | 7 | 16 | 4 | 2 | 0 | 2 |
+| spec-ready | 11 | 16 | 2 | 5 | 0 | 6 |
+| spec-to-tickets | 9 | 28 | 1 | 6 | 0 | 3 |
 | frontier-rounds | 2 | 0 | 1 | 2 | 0 | 0 |
-| pg-capacity | 5 | 1 | 5 | 8 | 2 | 1 |
-| terraform-registry | 3 | 8 | 3 | 18 | 2 | 1 |
-| tofu-registry | 6 | 1 | 4 | 9 | 1 | 3 |
-| terragrunt-skill | 39 | 37 | 6 | 17 | 1 | 6 |
-| azadvertizer | 3 | 6 | 5 | 17 | 2 | 1 |
-| ux-audit | 2 | 4 | 1 | 1 | 0 | 0 |
-| excalidraw-diagram | 49 | 1 | 0 | 8 | 0 | 4 |
-| social-image-prep | 1 | 0 | 1 | 4 | 10 | 0 |
-| source-snapshot | 3 | 2 | 7 | 17 | 2 | 1 |
-| business-plan | 6 | 2 | 0 | 4 | 0 | 1 |
+| pg-capacity | 5 | 1 | 5 | 0 | 0 | 1 |
+| terraform-registry | 3 | 8 | 3 | 5 | 0 | 1 |
+| tofu-registry | 6 | 1 | 4 | 2 | 0 | 3 |
+| terragrunt-skill | 39 | 37 | 6 | 14 | 0 | 6 |
+| azadvertizer | 3 | 6 | 4 | 5 | 0 | 1 |
+| ux-audit | 2 | 4 | 1 | 0 | 0 | 0 |
+| excalidraw-diagram | 49 | 1 | 0 | 0 | 0 | 4 |
+| social-image-prep | 1 | 0 | 1 | 1 | 0 | 0 |
+| source-snapshot | 3 | 2 | 4 | 9 | 0 | 1 |
+| business-plan | 6 | 2 | 0 | 2 | 0 | 1 |
 | travel-planning | 2 | 1 | 0 | 3 | 0 | 0 |
-| nano-banana-pro-json | 6 | 1 | 49 | 9 | 7 | 1 |
+| nano-banana-pro-json | 6 | 1 | 25 | 4 | 0 | 1 |
 
 ## clear-and-human
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L174: path: ~/.claude/skills/clear-and-human -> vibe-skills/clear-and-human
-- `README.md` L174: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `README.md` L175: path: ~/.claude/skills/clear-and-human -> vibe-skills/clear-and-human
-- `README.md` L175: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `README.md` L176: path: ~/.claude/skills/clear-and-human -> vibe-skills/clear-and-human
-- `README.md` L176: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `README.md` L177: path: ~/.claude/skills/clear-and-human -> vibe-skills/clear-and-human
-- `README.md` L177: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L125: path: ~/.claude/skills/clear-and-human -> vibe-skills/clear-and-human
-- `SKILL.md` L125: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
+- `README.md` L174: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
+- `README.md` L175: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
+- `README.md` L176: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
+- `README.md` L177: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
+- `SKILL.md` L125: path: ~/.claude/skills/clear-and-human -> ~/.vibe/plugins/vibe-skills/skills/clear-and-human
 
 **⚠ Needs agent judgement (Phase 2)**
 - `SKILL.md` L5: frontmatter: allowed-tools (Read, Write, Edit, Grep, Glob, AskUserQuestion) kept; Vibe reads it but does not enforce it, and Claude tool names mean nothing to Vibe — map or drop
-- `README.md` L168: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `references/channels.md` L42: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -62,19 +57,13 @@ Files skipped: `evals/README.md`, `evals/evals.json`, `tests/test_fidelity_check
 ## cv-and-human
 
 **✅ Translated mechanically**
-- `README.md` L116: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/linkedin-profile.md` L219: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/linkedin-profile.md` L221: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/linkedin-profile.md` L223: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
+- (none)
 
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L79: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L79: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L90: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L91: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L97: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L110: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `README.md` L112: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
 - `SKILL.md` L67: cv-evidence-base: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L181: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L193: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
@@ -154,7 +143,6 @@ Files skipped: `evals/grade.py`
 - `README.md` L133: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L136: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L136: hook-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L139: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L299: cv-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -170,15 +158,12 @@ Files skipped: `evals/evals.json`, `evals/fixtures/alex-doyle-action-ledger.md`,
 
 **✅ Translated mechanically**
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L39: path: ~/.claude/skills -> vibe-skills/skills
-- `SKILL.md` L99: path: $HOME/.claude/skills/adr-author -> vibe-skills/adr-author
-- `SKILL.md` L99: path: $HOME/.agents/skills/adr-author -> vibe-skills/adr-author
+- `README.md` L39: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
+- `SKILL.md` L99: path: $HOME/.claude/skills/adr-author -> ~/.vibe/plugins/vibe-skills/skills/adr-author
+- `SKILL.md` L99: path: $HOME/.agents/skills/adr-author -> ~/.vibe/plugins/vibe-skills/skills/adr-author
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L54: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L59: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L22: frontier-rounds: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L105: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L157: clear-and-human: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -195,23 +180,14 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 
 **✅ Translated mechanically**
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L53: vocab: \bBash\b -> the sandbox bash tool
-- `README.md` L54: path: ~/.codex/sessions -> vibe-skills/sessions
-- `SKILL.md` L31: vocab: \bBash\b -> the sandbox bash tool
+- `README.md` L54: path: ~/.codex/sessions -> ~/.vibe/plugins/vibe-skills/skills/sessions
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L8: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `README.md` L9: Haiku: Claude model name; drop or genericise for Vibe
-- `README.md` L10: subagent: Claude subagent mechanics; rewrite for Vibe (fresh conversation, not a fork)
-- `README.md` L56: subagent: Claude subagent mechanics; rewrite for Vibe (fresh conversation, not a fork)
 - `README.md` L64: Opus: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L29: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L44: subagent: Claude subagent mechanics; rewrite for Vibe (fresh conversation, not a fork)
-- `SKILL.md` L47: subagent: Claude subagent mechanics; rewrite for Vibe (fresh conversation, not a fork)
 - `SKILL.md` L85: adr-author: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L87: use-linearis: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L93: Haiku: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L96: subagent: Claude subagent mechanics; rewrite for Vibe (fresh conversation, not a fork)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -233,10 +209,8 @@ Files skipped: `evals/README.md`, `evals/build_fixtures.py`, `evals/evals.json`,
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L16: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `README.md` L17: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L43: Opus: Claude model name; drop or genericise for Vibe
-- `SKILL.md` L29: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L31: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L84: use-linearis: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/rules.md` L46: spec-ready: references sibling skill from the source repo; port it too or adjust the phrasing
@@ -275,24 +249,16 @@ Files skipped: (none)
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L86: path: $HOME/.claude/skills/pg-capacity -> vibe-skills/pg-capacity
-- `README.md` L210: path: ~/.claude/skills -> vibe-skills/skills
-- `SKILL.md` L48: path: $HOME/.claude/skills/pg-capacity -> vibe-skills/pg-capacity
-- `SKILL.md` L48: path: $HOME/.agents/skills/pg-capacity -> vibe-skills/pg-capacity
+- `README.md` L86: path: $HOME/.claude/skills/pg-capacity -> ~/.vibe/plugins/vibe-skills/skills/pg-capacity
+- `README.md` L210: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
+- `SKILL.md` L48: path: $HOME/.claude/skills/pg-capacity -> ~/.vibe/plugins/vibe-skills/skills/pg-capacity
+- `SKILL.md` L48: path: $HOME/.agents/skills/pg-capacity -> ~/.vibe/plugins/vibe-skills/skills/pg-capacity
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L81: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `README.md` L85: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `README.md` L87: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L225: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L234: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L42: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L47: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L49: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `README.md` L85: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L47: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `pg-capacity/pg_capacity.py` — reads argv paths (--allow-privileged-role, --dsn-env, --env-file, --extra-reserved, --interval, --json, --keepalive, --latency-ms, --max-connections, --poll, --pool, --rate, --reserved, --superuser-reserved); stdout only; PEP 723 inline deps:  — sandbox: pip install them, run with python3
@@ -304,32 +270,18 @@ Files skipped: `tests/test_pg_capacity.py`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `SKILL.md` L41: path: $HOME/.claude/skills/terraform-registry -> vibe-skills/terraform-registry
-- `SKILL.md` L41: path: $HOME/.agents/skills/terraform-registry -> vibe-skills/terraform-registry
+- `SKILL.md` L41: path: $HOME/.claude/skills/terraform-registry -> ~/.vibe/plugins/vibe-skills/skills/terraform-registry
+- `SKILL.md` L41: path: $HOME/.agents/skills/terraform-registry -> ~/.vibe/plugins/vibe-skills/skills/terraform-registry
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L74: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
 - `README.md` L96: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L101: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L102: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L34: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L37: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L39: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L40: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L42: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L46: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L50: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L53: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
 - `SKILL.md` L154: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L172: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L212: source-snapshot: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L214: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
-- `SKILL.md` L224: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L225: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L38: Homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L40: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `terraform-registry/registry_helper.py` — reads argv paths (--block, --cache-dir, --data-source, --fields, --filter, --format, --host, --limit, --max-age-hours, --namespace, --offline, --provider, --refresh, --version); writes argv-specified files; stdlib only, runs under plain python3
@@ -341,23 +293,16 @@ Files skipped: `evals/eval.json`, `evals/fixtures/cache/v1_modules_Azure_avm-res
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L126: path: ~/.claude/skills -> vibe-skills/skills
-- `SKILL.md` L26: path: $HOME/.claude/skills/tofu-registry -> vibe-skills/tofu-registry
-- `SKILL.md` L26: path: $HOME/.agents/skills/tofu-registry -> vibe-skills/tofu-registry
+- `README.md` L126: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
+- `SKILL.md` L26: path: $HOME/.claude/skills/tofu-registry -> ~/.vibe/plugins/vibe-skills/skills/tofu-registry
+- `SKILL.md` L26: path: $HOME/.agents/skills/tofu-registry -> ~/.vibe/plugins/vibe-skills/skills/tofu-registry
 
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L104: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L145: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `README.md` L150: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L25: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L27: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L31: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L35: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
 - `SKILL.md` L188: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L219: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L25: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `tofu-registry/scripts/live_check.py` — reads argv paths; stdout only; stdlib only, runs under plain python3
@@ -371,22 +316,19 @@ Files skipped: `tests/test_tofu_registry.py`
 
 **✅ Translated mechanically**
 - `SKILL.md` L2: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L197: path: ~/.claude/skills -> vibe-skills/skills
-- `README.md` L216: path: ~/.claude/skills -> vibe-skills/skills
-- `SKILL.md` L485: path: ~/.claude/skills/terragrunt-skill -> vibe-skills/terragrunt-skill
-- `SKILL.md` L490: path: ~/.claude/skills/terragrunt-skill -> vibe-skills/terragrunt-skill
-- `SKILL.md` L495: path: ~/.claude/skills/terragrunt-skill -> vibe-skills/terragrunt-skill
+- `README.md` L197: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
+- `README.md` L216: path: ~/.claude/skills -> ~/.vibe/plugins/vibe-skills/skills/skills
+- `SKILL.md` L485: path: ~/.claude/skills/terragrunt-skill -> ~/.vibe/plugins/vibe-skills/skills/terragrunt-skill
+- `SKILL.md` L490: path: ~/.claude/skills/terragrunt-skill -> ~/.vibe/plugins/vibe-skills/skills/terragrunt-skill
+- `SKILL.md` L495: path: ~/.claude/skills/terragrunt-skill -> ~/.vibe/plugins/vibe-skills/skills/terragrunt-skill
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L165: c7search: sibling tool (repo skill) not necessarily present in Vibe; adjust reference
+- `README.md` L165: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `README.md` L165: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
 - `README.md` L172: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L174: c7search: sibling tool (repo skill) not necessarily present in Vibe; adjust reference
+- `README.md` L174: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `README.md` L174: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L386: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L487: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L488: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L495: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `references/advanced-examples.md` L289: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/advanced-examples.md` L342: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/advanced-examples.md` L390: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
@@ -397,7 +339,7 @@ Files skipped: `tests/test_tofu_registry.py`
 - `references/hcl-blocks.md` L1090: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L488: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `terragrunt-skill/scripts/detect_custom_resources.py` — reads argv paths (--format); stdout only; stdlib only, runs under plain python3
@@ -414,33 +356,19 @@ Files skipped: `evals/.gitignore`, `evals/README.md`, `evals/RESULTS.md`, `evals
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `SKILL.md` L111: path: ~/.claude/skills/azadvertizer -> vibe-skills/azadvertizer
-- `SKILL.md` L129: path: $HOME/.claude/skills/azadvertizer -> vibe-skills/azadvertizer
-- `SKILL.md` L129: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L137: path: $HOME/.claude/skills/azadvertizer -> vibe-skills/azadvertizer
+- `SKILL.md` L111: path: ~/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
+- `SKILL.md` L129: path: $HOME/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
+- `SKILL.md` L137: path: $HOME/.claude/skills/azadvertizer -> ~/.vibe/plugins/vibe-skills/skills/azadvertizer
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L65: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `README.md` L118: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L57: terragrunt-skill: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L58: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
-- `SKILL.md` L122: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L125: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L126: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L127: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L128: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L135: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L139: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L140: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L149: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L216: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L285: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
 - `SKILL.md` L285: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L299: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L127: Homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L128: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `azadvertizer/scripts/azadvertizer.py` — reads argv paths (--cache-dir, --fields, --force, --limit, --max-age-days, --name, --offline, --offset, --only, --refresh, --split, --where); writes argv-specified files; stdlib only, runs under plain python3
@@ -454,7 +382,7 @@ Files skipped: `evals/eval.json`, `evals/fixtures/polPolsetRole.json`, `evals/fi
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L84: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -471,14 +399,7 @@ Files skipped: `evals/evals.json`, `evals/fixtures/page-card.html`, `evals/fixtu
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L37: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `README.md` L38: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L341: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L396: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L397: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `references/examples/README.md` L55: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `references/libraries/README.md` L18: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `references/using-icons.md` L14: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
+- (none)
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
 - (none)
@@ -498,22 +419,10 @@ Files skipped: `references/tests/test_bundle_fetch.py`
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
 
 **⚠ Needs agent judgement (Phase 2)**
-- `SKILL.md` L32: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L86: nano-banana-pro-json: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L92: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L149: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L29: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L30: brew install: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L34: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L38: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L42: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L45: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L48: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L49: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L52: sips: NO-IMPORT: macOS-only binary (Apple sips)
-- `SKILL.md` L147: sips: NO-IMPORT: macOS-only binary (Apple sips)
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - (none)
@@ -525,35 +434,23 @@ Files skipped: (none)
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L10: vocab: \bWebFetch\b -> open_url
-- `SKILL.md` L13: vocab: \bWebFetch\b -> open_url
-- `SKILL.md` L20: vocab: \bWebFetch\b -> open_url
-- `SKILL.md` L94: path: ~/.claude/skills/source-snapshot -> vibe-skills/source-snapshot
-- `SKILL.md` L104: path: $HOME/.claude/skills/source-snapshot -> vibe-skills/source-snapshot
-- `SKILL.md` L106: path: $HOME/.claude/skills/source-snapshot -> vibe-skills/source-snapshot
+- `SKILL.md` L94: path: ~/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
+- `SKILL.md` L104: path: $HOME/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
+- `SKILL.md` L106: path: $HOME/.claude/skills/source-snapshot -> ~/.vibe/plugins/vibe-skills/skills/source-snapshot
 
 **⚠ Needs agent judgement (Phase 2)**
+- `README.md` L10: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
 - `README.md` L33: markdown-converter: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L61: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `README.md` L63: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
 - `README.md` L82: terraform-registry: references sibling skill from the source repo; port it too or adjust the phrasing
-- `README.md` L86: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L20: c7search: sibling tool (repo skill) not necessarily present in Vibe; adjust reference
+- `SKILL.md` L13: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
+- `SKILL.md` L20: WebFetch: Claude tool name; Vibe Code's equivalent is not documented, rephrase
+- `SKILL.md` L20: c7search: sibling skill not ported to vibe-skills; adjust reference
 - `SKILL.md` L20: c7search: references sibling skill from the source repo; port it too or adjust the phrasing
 - `SKILL.md` L42: markdown-converter: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L95: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L101: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L102: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L103: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `SKILL.md` L104: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
-- `SKILL.md` L105: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L120: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L137: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L141: fact-verifier: named Claude agent; no equivalent in Vibe, drop or rephrase
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L102: Homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L103: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `source-snapshot/scripts/snapshot.py` — reads argv paths (--content-type, --format, --have, --md, --out, --pinned-version, --retrieved-at); writes argv-specified files; stdlib only, runs under plain python3
@@ -567,9 +464,7 @@ Files skipped: `evals/eval.json`, `evals/grade.py`
 - (none)
 
 **⚠ Needs agent judgement (Phase 2)**
-- `README.md` L30: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `README.md` L30: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L90: uv-run invocation without a seedable skill-script path; Phase 2: replace with a python3 module invocation
 - `SKILL.md` L149: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
@@ -604,74 +499,39 @@ Files skipped: `evals/evals.json`
 
 **✅ Translated mechanically**
 - `SKILL.md` L4: frontmatter: license (MIT) kept, also in NOTICE.md
-- `README.md` L19: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `README.md` L19: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `README.md` L23: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `README.md` L23: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `README.md` L28: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `README.md` L28: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L17: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L17: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L28: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L28: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L58: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L58: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L75: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L75: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L127: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L127: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L133: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L133: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L186: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L186: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L199: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L199: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L216: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L216: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L268: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L268: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L290: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L290: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L304: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L304: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L310: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L310: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L329: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L329: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L336: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L336: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L346: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L346: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `SKILL.md` L356: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `SKILL.md` L356: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/infographics-diagrams.md` L59: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `references/infographics-diagrams.md` L59: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/logo-brand-identity.md` L90: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `references/logo-brand-identity.md` L90: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/product-marketing.md` L58: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `references/product-marketing.md` L58: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
-- `references/product-marketing.md` L72: path: ~/.claude/skills/nano-banana-pro-json -> vibe-skills/nano-banana-pro-json
-- `references/product-marketing.md` L72: uv contract: `uv run "$SCRIPT.py"` seeded with `python3` (script flagged for sandbox conversion review)
+- `README.md` L19: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `README.md` L23: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `README.md` L28: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L17: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L28: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L58: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L75: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L127: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L133: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L186: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L199: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L216: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L268: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L290: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L304: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L310: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L329: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L336: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L346: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `SKILL.md` L356: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `references/infographics-diagrams.md` L59: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `references/logo-brand-identity.md` L90: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `references/product-marketing.md` L58: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
+- `references/product-marketing.md` L72: path: ~/.claude/skills/nano-banana-pro-json -> ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json
 
 **⚠ Needs agent judgement (Phase 2)**
 - `README.md` L103: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `SKILL.md` L24: uv/uvx provisioning is unavailable in the Vibe sandbox; Phase 2: install once (pip) and call the module with python3
-- `SKILL.md` L27: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
 - `SKILL.md` L118: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
 - `references/infographics-diagrams.md` L16: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/infographics-diagrams.md` L58: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
 - `references/infographics-diagrams.md` L85: report-builder: references sibling skill from the source repo; port it too or adjust the phrasing
-- `references/logo-brand-identity.md` L89: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
-- `references/product-marketing.md` L57: uv resolution shim (command -v uv / fallback paths) is host-specific; drop it and call python3 directly in Phase 2
 
 **❌ Unportable as-is (Phase 2 substitute or drop)**
-- `SKILL.md` L24: Homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `SKILL.md` L27: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `references/infographics-diagrams.md` L58: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `references/logo-brand-identity.md` L89: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `references/logo-brand-identity.md` L127: brew install: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `references/logo-brand-identity.md` L130: brew install: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
-- `references/product-marketing.md` L57: opt/homebrew: NO-IMPORT: Homebrew install path does not exist in the Vibe sandbox
+- (none)
 
 **📄 Scripts needing sandbox conversion (contract note)**
 - `nano-banana-pro-json/scripts/generate_image.py` — reads argv paths (--api-key, --aspect-ratio, --filename, --input-image, --json-config, --model, --photorealistic, --prompt, --quality, --resolution, --style-preset, --webp); stdout only; PEP 723 inline deps: google-genai>=1.0.0, pillow>=10.0.0 — sandbox: pip install them, run with python3
@@ -680,4 +540,4 @@ Files copied: `README.md`, `SKILL.md`, `references/infographics-diagrams.md`, `r
 Files skipped: `tests/test_model_choice.py`
 
 
-**--strict FAILED**: 200 judgement item(s), 27 unportable item(s) remain.
+**--strict FAILED**: 113 judgement item(s), 0 unportable item(s) remain.

@@ -55,7 +55,7 @@ Marketplaces reject images that miss these — bake them into the prompt:
 
 ```bash
 UV="$(command -v uv || ls "$HOME/.local/bin/uv" /opt/homebrew/bin/uv 2>/dev/null | head -1)"
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+"$UV" run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "E-commerce catalog hero of a matte-black insulated water bottle, centered, filling ~80% of the frame on a pure white #FFFFFF seamless background, soft even studio lighting with a subtle grounding shadow, crisp product focus, no props." \
   --filename "bottle-catalog-main.png" --style-preset photorealistic-studio --aspect-ratio 1:1 --resolution 2K
 ```
@@ -69,7 +69,7 @@ anchor** — repeat it in every prompt of the set:
 > text. Do not redesign or reinterpret it.** Change only the scene/background as described."
 
 ```bash
-python3 vibe-skills/nano-banana-pro-json/scripts/generate_image.py \
+"$UV" run ~/.vibe/plugins/vibe-skills/skills/nano-banana-pro-json/scripts/generate_image.py \
   --prompt "Place this exact product on a sunlit kitchen counter beside fresh citrus, morning light from the left. Preserve the product's exact appearance — same shape, colors, materials, and label text; do not redesign it." \
   --filename "bottle-lifestyle-kitchen.png" --input-image real-bottle.jpg --aspect-ratio 4:5 --resolution 2K
 ```
